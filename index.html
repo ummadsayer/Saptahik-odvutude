@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>সাপ্তাহিক অদ্ভুতুড়ে — সত্য, অর্ধসত্য ও গুজবের একমাত্র বিশ্বস্ত উৎস</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&family=Noto+Serif+Bengali:wght@400;500;600;700;900&family=Baloo+Da+2:wght@500;600;700;800&family=Courier+Prime:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EDE3CE;
+    --paper2:#E4D8BE;
+    --ink:#2B2620;
+    --ink-soft:#4a4238;
+    --red:#8B3A2F;
+    --olive:#5C6B47;
+    --stain:#C9A876;
+    --rule:#2B262066;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Noto Serif Bengali', serif;
+    background-image:
+      radial-gradient(ellipse 500px 300px at 8% 15%, rgba(139,58,47,0.05), transparent),
+      radial-gradient(ellipse 600px 400px at 95% 80%, rgba(92,107,71,0.06), transparent),
+      repeating-linear-gradient(0deg, rgba(43,38,32,0.015) 0px, rgba(43,38,32,0.015) 1px, transparent 1px, transparent 3px);
+    min-height:100vh;
+  }
+  .grain{
+    position:fixed; inset:0; pointer-events:none; z-index:999; opacity:0.35; mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  }
+  .wrap{max-width:1100px; margin:0 auto; padding:22px 20px 80px;}
+
+  /* MASTHEAD */
+  .topbar{display:flex; justify-content:space-between; font-family:'Courier Prime',monospace; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-soft); border-bottom:1px solid var(--rule); padding-bottom:6px; margin-bottom:10px;}
+  .masthead{text-align:center; padding:14px 0 10px; border-bottom:4px double var(--ink);}
+  .masthead .eyebrow{font-family:'Courier Prime',monospace; font-size:11px; letter-spacing:0.25em; text-transform:uppercase; color:var(--red); margin-bottom:6px;}
+  .masthead h1{
+    font-family:'Baloo Da 2', sans-serif; font-weight:800;
+    font-size:clamp(44px, 9vw, 92px); margin:0; line-height:0.95;
+    color:var(--ink); letter-spacing:0.01em;
+    text-shadow: 1px 1px 0 rgba(139,58,47,0.15);
+  }
+  .masthead .sub{font-family:'Tiro Bangla', serif; font-style:italic; font-size:15px; color:var(--ink-soft); margin-top:8px;}
+  .maskrow{display:flex; justify-content:space-between; font-family:'Courier Prime',monospace; font-size:11px; color:var(--ink-soft); padding:6px 2px 0; border-top:1px solid var(--rule); margin-top:10px;}
+
+  /* LEAD */
+  .lead{display:grid; grid-template-columns: 1.4fr 1fr; gap:26px; padding:26px 0; border-bottom:1px solid var(--rule);}
+  @media (max-width:760px){ .lead{grid-template-columns:1fr;} }
+  .kicker{font-family:'Courier Prime',monospace; font-size:11px; letter-spacing:0.15em; text-transform:uppercase; color:var(--red); margin-bottom:6px;}
+  .headline{font-family:'Baloo Da 2',sans-serif; font-weight:700; font-size:clamp(26px,4vw,40px); line-height:1.12; margin:0 0 12px;}
+  .dek{font-family:'Tiro Bangla',serif; font-style:italic; font-size:16px; color:var(--ink-soft); margin-bottom:14px; line-height:1.5;}
+  .byline{font-family:'Courier Prime',monospace; font-size:11px; color:var(--ink-soft); margin-bottom:14px;}
+  .body-cols{column-count:1; font-size:15.5px; line-height:1.85;}
+  .drop::first-letter{
+    font-family:'Baloo Da 2',sans-serif; font-weight:800; font-size:56px; float:left; line-height:0.8;
+    padding:6px 8px 0 0; color:var(--red);
+  }
+  .sidebox{background:var(--paper2); border:1px solid var(--rule); padding:16px 18px; position:relative;}
+  .sidebox::before{content:"রম্য টীকা"; position:absolute; top:-11px; left:14px; background:var(--paper); padding:0 8px; font-family:'Courier Prime',monospace; font-size:10px; letter-spacing:0.1em; color:var(--red);}
+  .sidebox h3{font-family:'Baloo Da 2',sans-serif; font-size:19px; margin:6px 0 8px;}
+  .sidebox p{font-size:14.5px; line-height:1.7; margin:0 0 10px;}
+  .stamp{position:absolute; bottom:10px; right:12px; width:64px; height:64px; border:2.5px solid var(--olive); border-radius:50%; color:var(--olive); display:flex; align-items:center; justify-content:center; text-align:center; font-family:'Courier Prime',monospace; font-size:9px; font-weight:700; transform:rotate(-14deg); opacity:0.75; letter-spacing:0.05em;}
+
+  /* SECTION GRID */
+  .section-title{font-family:'Baloo Da 2',sans-serif; font-weight:700; font-size:22px; margin:28px 0 14px; padding-bottom:6px; border-bottom:2px solid var(--ink); display:flex; justify-content:space-between; align-items:baseline;}
+  .section-title span.tag{font-family:'Courier Prime',monospace; font-size:10px; color:var(--ink-soft); letter-spacing:0.1em;}
+  .stories{display:grid; grid-template-columns:1fr 1fr 1fr; gap:22px; padding-bottom:10px; border-bottom:1px solid var(--rule);}
+  @media (max-width:760px){ .stories{grid-template-columns:1fr;} }
+  .story h4{font-family:'Baloo Da 2',sans-serif; font-size:18px; line-height:1.25; margin:0 0 8px;}
+  .story .k{font-family:'Courier Prime',monospace; font-size:10px; color:var(--red); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:4px;}
+  .story p{font-size:14px; line-height:1.75; margin:0; color:var(--ink-soft);}
+  .story p .fake-cite{font-size:12px; font-style:italic;}
+
+  /* HOROSCOPE */
+  .horo{padding:24px 0; border-bottom:1px solid var(--rule);}
+  .horo-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  @media (max-width:760px){ .horo-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:460px){ .horo-grid{grid-template-columns:1fr;} }
+  .horo-card{border:1px solid var(--rule); padding:12px 14px; background:rgba(255,255,255,0.15);}
+  .horo-card h5{font-family:'Baloo Da 2',sans-serif; font-size:15px; margin:0 0 6px; color:var(--red);}
+  .horo-card p{font-size:13px; line-height:1.6; margin:0; color:var(--ink-soft);}
+
+  /* CLASSIFIEDS / GAME */
+  .classifieds{padding:24px 0;}
+  .classy-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  @media (max-width:760px){ .classy-grid{grid-template-columns:1fr;} }
+  .ad{border:1px dashed var(--rule); padding:10px 14px; margin-bottom:10px; font-size:13.5px; line-height:1.6;}
+  .ad b{font-family:'Baloo Da 2',sans-serif; font-size:14px;}
+  .game-box{border:2.5px solid var(--ink); padding:16px; position:relative; background:rgba(255,255,255,0.2);}
+  .game-box::before{content:"পাজল কর্নার"; position:absolute; top:-11px; left:14px; background:var(--paper); padding:0 8px; font-family:'Courier Prime',monospace; font-size:10px; letter-spacing:0.1em; color:var(--red);}
+  .game-title{font-family:'Baloo Da 2',sans-serif; font-size:18px; margin:6px 0 4px;}
+  .game-desc{font-size:13px; color:var(--ink-soft); margin-bottom:10px; line-height:1.6;}
+  #gameCanvasWrap{position:relative; width:100%; height:220px; background:
+      linear-gradient(180deg, rgba(92,107,71,0.08), rgba(92,107,71,0.15));
+    border:1px solid var(--rule); overflow:hidden; cursor:crosshair;}
+  .politician{
+    position:absolute; width:46px; height:46px; border-radius:50%;
+    background:var(--paper2); border:2px solid var(--ink); display:flex; align-items:center; justify-content:center;
+    font-size:22px; cursor:pointer; user-select:none; transition:transform 0.08s ease;
+  }
+  .politician:active{transform:scale(0.85);}
+  .game-hud{display:flex; justify-content:space-between; align-items:center; margin-top:10px; font-family:'Courier Prime',monospace; font-size:12px;}
+  .game-hud button{
+    font-family:'Courier Prime',monospace; font-size:11px; letter-spacing:0.05em; background:var(--ink); color:var(--paper);
+    border:none; padding:7px 14px; cursor:pointer; text-transform:uppercase;
+  }
+  .game-hud button:hover{background:var(--red);}
+  .score-pop{position:absolute; font-family:'Courier Prime',monospace; font-weight:700; font-size:13px; color:var(--red); pointer-events:none; animation:floatup 0.7s ease-out forwards;}
+  @keyframes floatup{ to{ transform:translateY(-30px); opacity:0; } }
+
+  /* FOOTER */
+  footer{text-align:center; padding:30px 0 10px; border-top:4px double var(--ink); margin-top:20px; font-family:'Courier Prime',monospace; font-size:11px; color:var(--ink-soft); letter-spacing:0.05em;}
+  footer .disclaimer{font-family:'Tiro Bangla',serif; font-style:italic; font-size:13px; margin-bottom:10px; color:var(--ink-soft);}
+
+  .coffee-ring{position:absolute; width:130px; height:130px; border:8px solid rgba(139,58,47,0.10); border-radius:50%; pointer-events:none;}
+
+  ::selection{background:var(--red); color:var(--paper);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="coffee-ring" style="top:180px; right:4%;"></div>
+<div class="coffee-ring" style="width:80px; height:80px; bottom:400px; left:2%;"></div>
+
+<div class="wrap">
+
+  <div class="topbar">
+    <span>সংখ্যা ৪৭ • বর্ষ ৭</span>
+    <span>মূল্য: ৩ টাকা (বাকিতে চলিবে না)</span>
+    <span>আজ, ৭ আগস্ট ২০২৬</span>
+  </div>
+
+  <div class="masthead">
+    <div class="eyebrow">সত্য প্রকাশে অবিচল, লাভে অটল</div>
+    <h1>সাপ্তাহিক অদ্ভুতুড়ে</h1>
+    <div class="sub">"যাহা শুনি নাই, তাহাই ছাপি" — প্রতিষ্ঠাকাল অজানা, সম্ভবত মঙ্গলবার</div>
+    <div class="maskrow">
+      <span>সম্পাদক: জনৈক ক্ষুব্ধ নাগরিক</span>
+      <span>প্রচার সংখ্যা: ৪১১ কপি (তন্মধ্যে ৩৯৮টি নিজের বাসায়)</span>
+    </div>
+  </div>
+
+  <!-- LEAD STORY -->
+  <div class="lead">
+    <div>
+      <div class="kicker">প্রধান সংবাদ · একচেটিয়া</div>
+      <h2 class="headline">নগরীর প্রতিটি চায়ের দোকানে একযোগে "রাজনীতি বিশেষজ্ঞ" পাওয়া গেছে, প্রশাসন হতবাক</h2>
+      <p class="dek">গবেষকদের দাবি, চা-চক্রে প্রাপ্ত জ্ঞানের পরিমাণ বিশ্ববিদ্যালয়ের সামষ্টিক জ্ঞানের চেয়ে বেশি, তবে সিদ্ধান্তহীনতার হারও সমান।</p>
+      <div class="byline">লিখেছেন — নিজস্ব প্রতিবেদক, যিনি নিজেও একজন সন্দেহভাজন</div>
+      <div class="body-cols">
+        <p class="drop">রাজধানীর অলিগলিতে গতকাল এক নজিরবিহীন দৃশ্যের অবতারণা হয় — প্রতিটি চায়ের দোকানের বেঞ্চিতে বসা প্রতিটি মানুষই হঠাৎ নিজেকে দেশের অর্থনীতি, বৈদেশিক নীতি এবং ক্রিকেট নির্বাচনের একচ্ছত্র বিশেষজ্ঞ হিসেবে ঘোষণা করেন। স্থানীয় প্রশাসন বিষয়টিকে "নিয়ন্ত্রণের বাইরে জ্ঞানবৃদ্ধি" আখ্যা দিয়ে একটি জরুরি বৈঠক ডেকেছে, যদিও বৈঠকের কার্যবিবরণী নিয়ে কেউ একমত হতে পারেননি।</p>
+        <p>প্রত্যক্ষদর্শীরা জানান, আলোচনার সিংহভাগ জুড়ে ছিল "যদি আমাকে ক্ষমতায় বসানো হতো" জাতীয় অনুমান, যার কোনো বাস্তব ভিত্তি নেই বটে, কিন্তু আত্মবিশ্বাসের কোনো ঘাটতিও নেই। একজন আলোচক তো রীতিমতো দ্বিতীয় কাপ চায়ের বিনিময়ে "সম্পূর্ণ বাজেট পুনর্গঠনের রূপরেখা" পেশ করে ফেলেন।</p>
+        <p>অর্থনীতিবিদরা এই ঘটনাকে "মৌখিক জিডিপি" নামে একটি নতুন সূচক দিয়ে ব্যাখ্যা করার চেষ্টা করছেন, যদিও তাদের নিজেদের হিসাব অনুযায়ী এই সূচকও কোনো এক অজানা চা-দোকানে ইতিমধ্যে বিতর্কিত হয়ে গেছে।</p>
+      </div>
+    </div>
+    <aside class="sidebox">
+      <h3>সম্পাদকীয় মন্তব্য</h3>
+      <p>আমরা মনে করি এই আবিষ্কার দেশের জন্য সুসংবাদ। যেখানে প্রতিটি নাগরিক নিজেই একজন উপদেষ্টা, সেখানে সরকার গঠনের আর প্রয়োজন কী? বরং একটি জাতীয় চা-দোকান সংসদ গঠনের প্রস্তাব রইলো — কোরাম হবে যখন তিন কাপ চা একসাথে ঠান্ডা হবে।</p>
+      <p>আমাদের আশঙ্কা শুধু একটাই: এই বিশেষজ্ঞরা যদি কখনো সত্যিই ক্ষমতায় আসেন, তাহলে চা-দোকানে বসার জায়গাটাই বা কে দখল করবে?</p>
+      <div class="stamp">সম্পাদক<br>অনুমোদিত</div>
+    </aside>
+  </div>
+
+  <!-- SECOND TIER STORIES -->
+  <div class="section-title">দেশ-বিদেশ <span class="tag">পৃষ্ঠা ২–৩ থেকে সংক্ষেপিত</span></div>
+  <div class="stories">
+    <div class="story">
+      <div class="k">রাজনীতি</div>
+      <h4>মন্ত্রী বললেন "সব ঠিক আছে", জনগণ প্রথমবারের মতো দ্রুত দৌড়ানো শিখলো</h4>
+      <p>একটি সংবাদ সম্মেলনে সংশ্লিষ্ট মন্ত্রী তিনবার "পরিস্থিতি সম্পূর্ণ নিয়ন্ত্রণে" বলার পরপরই বাজারে নিত্যপণ্যের দাম ও মানুষের রক্তচাপ একযোগে বৃদ্ধি পায়। বিশেষজ্ঞরা এটিকে কাকতালীয় বলতে অস্বীকৃতি জানিয়েছেন।</p>
+    </div>
+    <div class="story">
+      <div class="k">প্রযুক্তি</div>
+      <h4>স্থানীয় ফ্রি ওয়াইফাই "শুধু পাসওয়ার্ড আছে, ইন্টারনেট নাই" মডেলে উন্নীত</h4>
+      <p>দোকানিরা দাবি করছেন এটি একটি দার্শনিক পরীক্ষা — সংযোগের অস্তিত্ব না থাকা সত্ত্বেও সংযোগের অনুভূতি বজায় রাখা যায় কিনা, তা যাচাই করাই লক্ষ্য।</p>
+    </div>
+    <div class="story">
+      <div class="k">সংস্কৃতি</div>
+      <h4>একটি কবি আবার "সুশীল সমাজ"-কে চিঠি লিখেছেন, চিঠিটি ডাকবাক্সেই বার্ধক্যে উপনীত</h4>
+      <p>চিঠিতে যা লেখা ছিল তা প্রকাশযোগ্য নয় বলে আমাদের প্রতিবেদক জানিয়েছেন, কারণ সততা এখনো এই দেশে একটি সেন্সরযোগ্য বিষয়।</p>
+    </div>
+  </div>
+
+  <!-- HOROSCOPE -->
+  <div class="horo">
+    <div class="section-title">রাশিফল <span class="tag">নির্ভুলতার কোনো গ্যারান্টি নাই</span></div>
+    <div class="horo-grid">
+      <div class="horo-card"><h5>মেষ</h5><p>আজ কেউ আপনার মতামত চাইবে না, তবু আপনি দেবেন। এটাই আপনার নিয়তি, এবং আশেপাশের সবার শাস্তি।</p></div>
+      <div class="horo-card"><h5>বৃষ</h5><p>টাকা পয়সা নিয়ে দুশ্চিন্তা বাড়বে, কারণ টাকা পয়সাই ছিলো না — এটা নতুন কোনো খবর নয়।</p></div>
+      <div class="horo-card"><h5>মিথুন</h5><p>আজ দুইটা কথা বলে একটা রাখবেন, এটাই আপনার রাশির চিরায়ত বৈশিষ্ট্য। গর্বিত হোন।</p></div>
+      <div class="horo-card"><h5>কর্কট</h5><p>পুরনো একটা অভিমান আজ আবার মনে পড়বে। এবার অন্তত হোয়াটসঅ্যাপে "সিন" করে রেখে দেবেন না।</p></div>
+      <div class="horo-card"><h5>সিংহ</h5><p>নিজেকে প্রধান চরিত্র মনে হবে, বাকি সবাই যদিও জানে তারাই আসল গল্প।</p></div>
+      <div class="horo-card"><h5>কন্যা</h5><p>আজ কারো ভুল ধরিয়ে দেওয়ার মহান সুযোগ আসবে। সংযত থাকুন, নয়তো বন্ধু কমবে।</p></div>
+      <div class="horo-card"><h5>তুলা</h5><p>দুটো বিকল্পের মধ্যে একটা বেছে নিতে আজও সারাদিন লেগে যাবে। রাত অবধি সিদ্ধান্তহীনতাই আপনার আশ্রয়।</p></div>
+      <div class="horo-card"><h5>বৃশ্চিক</h5><p>কারো একটা কথায় আজ সারাদিন গা জ্বলবে। প্রতিশোধ নেবেন, তবে নীরবে ও ধীরে — যেমন আপনার অভ্যাস।</p></div>
+      <div class="horo-card"><h5>ধনু</h5><p>ভ্রমণযোগ আছে, তবে সম্ভবত শুধু বাসস্ট্যান্ড থেকে বাসায়। স্বপ্ন দেখা যেতেই পারে।</p></div>
+      <div class="horo-card"><h5>মকর</h5><p>কাজের চাপ বাড়বে, তবু "একটু পরে করছি" বলাটাই আজকের একমাত্র প্রকৃত পরিকল্পনা।</p></div>
+      <div class="horo-card"><h5>কুম্ভ</h5><p>নতুন একটা তত্ত্ব মাথায় আসবে যা কেউ শুনতে চাইবে না। তবু বলবেন, কারণ আপনি তো কুম্ভ।</p></div>
+      <div class="horo-card"><h5>মীন</h5><p>আজ আবেগের বন্যা আসবে, ছোট্ট একটা রিলস দেখেও চোখ ভিজে যেতে পারে। স্বাভাবিক ব্যাপার, চিন্তার কিছু নাই।</p></div>
+    </div>
+  </div>
+
+  <!-- CLASSIFIEDS + GAME -->
+  <div class="classifieds">
+    <div class="section-title">শ্রেণীবদ্ধ বিজ্ঞাপন ও পাজল <span class="tag">পৃষ্ঠা শেষ, তবু গুরুত্বপূর্ণ</span></div>
+    <div class="classy-grid">
+      <div>
+        <div class="ad"><b>বিক্রয় হইবে:</b> একটি অব্যবহৃত বিবেক। অবস্থা প্রায় নতুন, কারণ কখনো ব্যবহারই করা হয়নি। আগ্রহীরা যোগাযোগ করুন — মন্ত্রণালয়ের করিডোরে।</div>
+        <div class="ad"><b>প্রয়োজন:</b> একজন সৎ ঠিকাদার। পূর্ব অভিজ্ঞতা না থাকিলেও চলিবে, কারণ এই পদে অভিজ্ঞতা পাওয়াই দুষ্কর।</div>
+        <div class="ad"><b>হারানো বিজ্ঞপ্তি:</b> গত নির্বাচনের প্রতিশ্রুতির একটি তালিকা হারাইয়াছে। প্রাপ্তিস্থান জানা থাকিলেও কেউ জানাইবেন না বলিয়া ধারণা করা যায়।</div>
+        <div class="ad"><b>ভাড়া হইবে:</b> একটি নীরবতা। যেকোনো টকশোতে ব্যবহারযোগ্য। প্রতিমাসে নবায়নযোগ্য, তবে চাহিদা প্রচুর।</div>
+      </div>
+
+      <div class="game-box">
+        <div class="game-title">"ধরি মাছ, না ছুঁই পানি" — সরকারি সংস্করণ</div>
+        <div class="game-desc">নেতারা প্রশ্ন এড়িয়ে পালাচ্ছেন। মাউস/আঙুল দিয়ে চেপে ধরুন, প্রতিটি ধরায় ১ পয়েন্ট। ৩০ সেকেন্ডে সর্বোচ্চ স্কোর গড়ুন — একজন প্রকৃত সাংবাদিকের মতো!</div>
+        <div id="gameCanvasWrap"></div>
+        <div class="game-hud">
+          <span id="scoreText">স্কোর: ০ · সময়: ৩০</span>
+          <button id="startBtn">শুরু করুন</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="disclaimer">দ্রষ্টব্য: এই পত্রিকার কোনো সংবাদই প্রকৃতপক্ষে সত্য নয়, তবে কোনোটাই সম্পূর্ণ মিথ্যাও নয় — ঠিক যেমন বাস্তব জীবনের অধিকাংশ ঘোষণা।</div>
+    <div>© সাপ্তাহিক অদ্ভুতুড়ে · মুদ্রিত কল্পনায়, বিতরিত বিরক্তিতে · সকল অধিকার সংরক্ষিত, তবে কেউ দাবি করলে ছেড়েও দেওয়া হইবে</div>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  const wrap = document.getElementById('gameCanvasWrap');
+  const scoreText = document.getElementById('scoreText');
+  const startBtn = document.getElementById('startBtn');
+  const faces = ['🤥','🙈','🫥','😬','🤐','🙊'];
+  let score = 0, timeLeft = 30, timerId = null, spawnId = null, running = false;
+
+  function rand(min,max){ return Math.random()*(max-min)+min; }
+
+  function spawnPolitician(){
+    if(!running) return;
+    const el = document.createElement('div');
+    el.className = 'politician';
+    el.textContent = faces[Math.floor(Math.random()*faces.length)];
+    const w = wrap.clientWidth, h = wrap.clientHeight;
+    const x = rand(6, Math.max(6, w-52));
+    const y = rand(6, Math.max(6, h-52));
+    el.style.left = x+'px';
+    el.style.top = y+'px';
+    let caught = false;
+    const life = setTimeout(()=>{ if(!caught && el.parentNode) el.remove(); }, 1300);
+    el.addEventListener('pointerdown', (e)=>{
+      if(caught) return;
+      caught = true;
+      clearTimeout(life);
+      score++;
+      scoreText.textContent = 'স্কোর: '+score+' · সময়: '+timeLeft;
+      const pop = document.createElement('div');
+      pop.className = 'score-pop';
+      pop.textContent = '+১ ধরা পড়লো!';
+      pop.style.left = x+'px';
+      pop.style.top = y+'px';
+      wrap.appendChild(pop);
+      setTimeout(()=>pop.remove(), 720);
+      el.remove();
+    });
+    wrap.appendChild(el);
+  }
+
+  function startGame(){
+    if(running) return;
+    running = true;
+    score = 0; timeLeft = 30;
+    scoreText.textContent = 'স্কোর: ০ · সময়: ৩০';
+    startBtn.textContent = 'চলছে...';
+    startBtn.disabled = true;
+    wrap.innerHTML = '';
+    spawnId = setInterval(spawnPolitician, 650);
+    timerId = setInterval(()=>{
+      timeLeft--;
+      scoreText.textContent = 'স্কোর: '+score+' · সময়: '+timeLeft;
+      if(timeLeft <= 0){
+        endGame();
+      }
+    }, 1000);
+  }
+
+  function endGame(){
+    running = false;
+    clearInterval(timerId);
+    clearInterval(spawnId);
+    wrap.innerHTML = '';
+    const msg = document.createElement('div');
+    msg.style.cssText = 'display:flex;align-items:center;justify-content:center;height:100%;text-align:center;font-family:\'Baloo Da 2\',sans-serif;font-size:15px;padding:10px;';
+    let verdict;
+    if(score >= 18) verdict = 'অসাধারণ! আপনি জাতীয় পর্যায়ের অনুসন্ধানী সাংবাদিক হবার যোগ্য।';
+    else if(score >= 10) verdict = 'মন্দ নয়! তবে তারা এখনও দুয়েকটা প্রশ্ন এড়িয়ে গেছে।';
+    else verdict = 'তারা আপনাকেও এড়িয়ে গেলো! আবার চেষ্টা করুন, গণতন্ত্রের স্বার্থে।';
+    msg.innerHTML = 'চূড়ান্ত স্কোর: '+score+'<br><span style="font-family:\'Tiro Bangla\',serif;font-style:italic;font-weight:400;font-size:13px;color:var(--ink-soft)">'+verdict+'</span>';
+    wrap.appendChild(msg);
+    startBtn.textContent = 'আবার খেলুন';
+    startBtn.disabled = false;
+  }
+
+  startBtn.addEventListener('click', startGame);
+})();
+</script>
+
+</body>
+</html>
