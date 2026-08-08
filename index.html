@@ -10,14 +10,17 @@
   :root{
     --paper:#EDE3CE;
     --paper2:#E4D8BE;
+    --paper3:#F4ECD8;
     --ink:#2B2620;
     --ink-soft:#4a4238;
     --red:#8B3A2F;
     --olive:#5C6B47;
     --stain:#C9A876;
     --rule:#2B262066;
+    --rule-strong:#2B2620AA;
   }
   *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
   html,body{margin:0;padding:0;}
   body{
     background:var(--paper);
@@ -33,85 +36,187 @@
     position:fixed; inset:0; pointer-events:none; z-index:999; opacity:0.35; mix-blend-mode:multiply;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
   }
-  .wrap{max-width:1100px; margin:0 auto; padding:22px 20px 80px;}
+  .wrap{max-width:1140px; margin:0 auto; padding:0 20px 80px;}
+
+  /* NAV */
+  .navstrip{
+    position:sticky; top:0; z-index:500;
+    display:flex; gap:0; flex-wrap:wrap; justify-content:center;
+    font-family:'Courier Prime',monospace; font-size:11px; letter-spacing:0.06em;
+    background:var(--ink); color:var(--paper); padding:9px 6px;
+  }
+  .navstrip a{color:var(--paper); text-decoration:none; padding:3px 12px; border-right:1px solid rgba(237,227,206,0.3); opacity:0.85;}
+  .navstrip a:last-child{border-right:none;}
+  .navstrip a:hover{opacity:1; text-decoration:underline;}
+  .wrap-inner{padding-top:20px;}
 
   /* MASTHEAD */
-  .topbar{display:flex; justify-content:space-between; font-family:'Courier Prime',monospace; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-soft); border-bottom:1px solid var(--rule); padding-bottom:6px; margin-bottom:10px;}
-  .masthead{text-align:center; padding:14px 0 10px; border-bottom:4px double var(--ink);}
+  .topbar{display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; font-family:'Courier Prime',monospace; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-soft); border-bottom:1px solid var(--rule); padding-bottom:6px; margin-bottom:10px;}
+  .masthead{text-align:center; padding:10px 0 10px; border-bottom:4px double var(--ink);}
+  .ornament{color:var(--red); letter-spacing:0.5em; font-size:11px; margin-bottom:8px;}
   .masthead .eyebrow{font-family:'Courier Prime',monospace; font-size:11px; letter-spacing:0.25em; text-transform:uppercase; color:var(--red); margin-bottom:6px;}
   .masthead h1{
     font-family:'Baloo Da 2', sans-serif; font-weight:800;
-    font-size:clamp(44px, 9vw, 92px); margin:0; line-height:0.95;
+    font-size:clamp(40px, 9vw, 92px); margin:0; line-height:0.95;
     color:var(--ink); letter-spacing:0.01em;
     text-shadow: 1px 1px 0 rgba(139,58,47,0.15);
   }
   .masthead .sub{font-family:'Tiro Bangla', serif; font-style:italic; font-size:15px; color:var(--ink-soft); margin-top:8px;}
-  .maskrow{display:flex; justify-content:space-between; font-family:'Courier Prime',monospace; font-size:11px; color:var(--ink-soft); padding:6px 2px 0; border-top:1px solid var(--rule); margin-top:10px;}
+  .maskrow{display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; font-family:'Courier Prime',monospace; font-size:11px; color:var(--ink-soft); padding:6px 2px 0; border-top:1px solid var(--rule); margin-top:10px;}
+
+  /* EDITORIAL NOTICE */
+  .editorial-notice{ border:1px dashed var(--rule-strong); background:var(--paper3); padding:10px 16px; margin:14px 0 0; font-size:12.5px; line-height:1.7; font-family:'Tiro Bangla',serif; font-style:italic; color:var(--ink-soft); text-align:center;}
+  .editorial-notice b{font-style:normal; font-family:'Courier Prime',monospace; font-size:10.5px; letter-spacing:0.08em; color:var(--red); display:block; margin-bottom:4px;}
+
+  /* TICKER */
+  .ticker-outer{border-top:2px solid var(--ink); border-bottom:2px solid var(--ink); margin:14px 0 6px; display:flex; align-items:stretch; background:var(--paper3); overflow:hidden;}
+  .ticker-label{flex:0 0 auto; background:var(--red); color:var(--paper); font-family:'Baloo Da 2',sans-serif; font-weight:700; font-size:12px; padding:7px 14px; display:flex; align-items:center; letter-spacing:0.03em;}
+  .ticker-track{flex:1; overflow:hidden; white-space:nowrap; position:relative; display:flex; align-items:center;}
+  .ticker-move{display:inline-block; padding-left:100%; animation:tickermove 38s linear infinite; font-family:'Courier Prime',monospace; font-size:12.5px;}
+  @keyframes tickermove{ 0%{transform:translateX(0);} 100%{transform:translateX(-100%);} }
+  .ticker-move span{margin-right:44px;}
+
+  /* GENERIC BUTTON */
+  .btn-dark{ font-family:'Courier Prime',monospace; font-size:11px; letter-spacing:0.05em; background:var(--ink); color:var(--paper); border:none; padding:9px 18px; cursor:pointer; text-transform:uppercase; }
+  .btn-dark:hover{ background:var(--red); }
+  .btn-dark:disabled{ opacity:0.4; cursor:default; }
 
   /* LEAD */
   .lead{display:grid; grid-template-columns: 1.4fr 1fr; gap:26px; padding:26px 0; border-bottom:1px solid var(--rule);}
   @media (max-width:760px){ .lead{grid-template-columns:1fr;} }
   .kicker{font-family:'Courier Prime',monospace; font-size:11px; letter-spacing:0.15em; text-transform:uppercase; color:var(--red); margin-bottom:6px;}
-  .headline{font-family:'Baloo Da 2',sans-serif; font-weight:700; font-size:clamp(26px,4vw,40px); line-height:1.12; margin:0 0 12px;}
+  .headline{font-family:'Baloo Da 2',sans-serif; font-weight:700; font-size:clamp(24px,4vw,38px); line-height:1.14; margin:0 0 12px;}
   .dek{font-family:'Tiro Bangla',serif; font-style:italic; font-size:16px; color:var(--ink-soft); margin-bottom:14px; line-height:1.5;}
   .byline{font-family:'Courier Prime',monospace; font-size:11px; color:var(--ink-soft); margin-bottom:14px;}
-  .body-cols{column-count:1; font-size:15.5px; line-height:1.85;}
+  .body-cols{font-size:15.5px; line-height:1.85;}
   .drop::first-letter{
     font-family:'Baloo Da 2',sans-serif; font-weight:800; font-size:56px; float:left; line-height:0.8;
     padding:6px 8px 0 0; color:var(--red);
   }
   .sidebox{background:var(--paper2); border:1px solid var(--rule); padding:16px 18px; position:relative;}
-  .sidebox::before{content:"রম্য টীকা"; position:absolute; top:-11px; left:14px; background:var(--paper); padding:0 8px; font-family:'Courier Prime',monospace; font-size:10px; letter-spacing:0.1em; color:var(--red);}
+  .sidebox::before{content:attr(data-label); position:absolute; top:-11px; left:14px; background:var(--paper); padding:0 8px; font-family:'Courier Prime',monospace; font-size:10px; letter-spacing:0.1em; color:var(--red);}
   .sidebox h3{font-family:'Baloo Da 2',sans-serif; font-size:19px; margin:6px 0 8px;}
   .sidebox p{font-size:14.5px; line-height:1.7; margin:0 0 10px;}
   .stamp{position:absolute; bottom:10px; right:12px; width:64px; height:64px; border:2.5px solid var(--olive); border-radius:50%; color:var(--olive); display:flex; align-items:center; justify-content:center; text-align:center; font-family:'Courier Prime',monospace; font-size:9px; font-weight:700; transform:rotate(-14deg); opacity:0.75; letter-spacing:0.05em;}
 
   /* SECTION GRID */
-  .section-title{font-family:'Baloo Da 2',sans-serif; font-weight:700; font-size:22px; margin:28px 0 14px; padding-bottom:6px; border-bottom:2px solid var(--ink); display:flex; justify-content:space-between; align-items:baseline;}
-  .section-title span.tag{font-family:'Courier Prime',monospace; font-size:10px; color:var(--ink-soft); letter-spacing:0.1em;}
+  .section-title{font-family:'Baloo Da 2',sans-serif; font-weight:700; font-size:22px; margin:30px 0 14px; padding-bottom:6px; border-bottom:2px solid var(--ink); display:flex; justify-content:space-between; align-items:baseline; scroll-margin-top:52px; gap:10px; flex-wrap:wrap;}
+  .section-title span.tag{font-family:'Courier Prime',monospace; font-size:10px; color:var(--ink-soft); letter-spacing:0.1em; text-align:right;}
+  .section-intro{font-family:'Tiro Bangla',serif; font-style:italic; font-size:13.5px; color:var(--ink-soft); margin-top:-6px; margin-bottom:16px; line-height:1.7;}
   .stories{display:grid; grid-template-columns:1fr 1fr 1fr; gap:22px; padding-bottom:10px; border-bottom:1px solid var(--rule);}
   @media (max-width:760px){ .stories{grid-template-columns:1fr;} }
+  .story{transition:transform 0.15s ease;}
+  .story:hover{transform:translateY(-2px);}
   .story h4{font-family:'Baloo Da 2',sans-serif; font-size:18px; line-height:1.25; margin:0 0 8px;}
   .story .k{font-family:'Courier Prime',monospace; font-size:10px; color:var(--red); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:4px;}
   .story p{font-size:14px; line-height:1.75; margin:0; color:var(--ink-soft);}
-  .story p .fake-cite{font-size:12px; font-style:italic;}
+
+  /* TAG BOX (reused for interactive widgets) */
+  .tag-box{ border:2.5px solid var(--ink); padding:18px; position:relative; background:rgba(255,255,255,0.22); margin-top:6px;}
+  .tag-box::before{ content:attr(data-label); position:absolute; top:-11px; left:14px; background:var(--paper); padding:0 8px; font-family:'Courier Prime',monospace; font-size:10px; letter-spacing:0.1em; color:var(--red);}
+
+  /* COMMISSION TRACKER */
+  .commission-counter{ font-family:'Baloo Da 2',sans-serif; font-size:16px; margin-bottom:10px; }
+  .commission-counter span{ color:var(--red); font-size:22px; }
+  .commission-list{ margin:12px 0 16px; }
+  .commission-item{ border-bottom:1px solid var(--rule); padding:9px 4px; font-size:13.5px; line-height:1.6; }
+  .commission-item:last-child{ border-bottom:none; }
+  .ci-tag{ display:inline-block; font-family:'Courier Prime',monospace; font-size:9.5px; letter-spacing:0.05em; padding:1px 6px; margin-right:8px; border:1px solid var(--olive); color:var(--olive); vertical-align:middle;}
+  .ci-tag.fake{ border-color:var(--red); color:var(--red); }
+  .ci-flavor{ font-family:'Courier Prime',monospace; font-size:11px; color:var(--ink-soft); display:block; margin-top:2px;}
+  .comm-byline{font-family:'Courier Prime',monospace; font-size:10.5px; color:var(--ink-soft); margin-top:10px;}
+
+  /* WEATHER / FORECAST */
+  .weather-row{display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin-top:14px;}
+  @media (max-width:760px){ .weather-row{grid-template-columns:1fr 1fr;} }
+  @media (max-width:460px){ .weather-row{grid-template-columns:1fr;} }
+  .weather-slot{border:1px solid var(--rule); padding:12px 10px; background:var(--paper3); text-align:center;}
+  .ws-time{font-family:'Baloo Da 2',sans-serif; font-size:14px; margin-bottom:6px; color:var(--red);}
+  .ws-icon{font-size:20px; margin-bottom:6px;}
+  .ws-cat{font-family:'Courier Prime',monospace; font-size:9.5px; letter-spacing:0.05em; color:var(--ink-soft); margin-top:8px; margin-bottom:2px;}
+  .w-pred{font-size:12px; line-height:1.55; margin:0; color:var(--ink-soft);}
+
+  /* PROBASHI CORNER */
+  .probashi-wrap{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  @media (max-width:760px){ .probashi-wrap{grid-template-columns:1fr;} }
+  .quote-card{background:var(--paper3); border:1px solid var(--rule); border-left:4px solid var(--olive); padding:14px 16px; margin-bottom:14px; transition:transform 0.15s ease;}
+  .quote-card:hover{transform:translateY(-2px);}
+  .quote-card .who{font-family:'Baloo Da 2',sans-serif; font-size:14px; color:var(--olive); margin-bottom:5px;}
+  .quote-card p{font-size:14px; line-height:1.7; margin:0; font-style:italic; font-family:'Tiro Bangla',serif;}
 
   /* HOROSCOPE */
-  .horo{padding:24px 0; border-bottom:1px solid var(--rule);}
+  .horo-controls{text-align:center; margin:14px 0 16px;}
   .horo-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
   @media (max-width:760px){ .horo-grid{grid-template-columns:1fr 1fr;} }
   @media (max-width:460px){ .horo-grid{grid-template-columns:1fr;} }
-  .horo-card{border:1px solid var(--rule); padding:12px 14px; background:rgba(255,255,255,0.15);}
+  .horo-card{border:1px solid var(--rule); padding:12px 14px; background:rgba(255,255,255,0.15); transition:transform 0.15s ease;}
+  .horo-card:hover{transform:translateY(-2px);}
   .horo-card h5{font-family:'Baloo Da 2',sans-serif; font-size:15px; margin:0 0 6px; color:var(--red);}
-  .horo-card p{font-size:13px; line-height:1.6; margin:0; color:var(--ink-soft);}
+  .horo-card p{font-size:13px; line-height:1.6; margin:0; color:var(--ink-soft); min-height:52px;}
 
-  /* CLASSIFIEDS / GAME */
-  .classifieds{padding:24px 0;}
+  /* POLL */
+  .poll-box{border:1px solid var(--rule); padding:16px 18px; background:var(--paper3);}
+  .poll-q{font-family:'Baloo Da 2',sans-serif; font-size:16px; margin-bottom:12px;}
+  .poll-bar-row{display:flex; align-items:center; gap:10px; margin-bottom:10px; font-size:13px;}
+  .poll-bar-label{flex:0 0 210px; font-family:'Tiro Bangla',serif; font-style:italic;}
+  .poll-bar-track{flex:1; height:16px; background:var(--paper2); border:1px solid var(--rule); position:relative; overflow:hidden;}
+  .poll-bar-fill{height:100%; background:var(--red); opacity:0.75;}
+  .poll-bar-pct{flex:0 0 40px; font-family:'Courier Prime',monospace; text-align:right;}
+  .poll-vote-btn{flex:0 0 auto; width:22px; height:22px; border:1px solid var(--rule-strong); background:var(--paper); cursor:pointer; font-size:11px; line-height:1; padding:0;}
+  .poll-vote-btn:hover{background:var(--olive); color:var(--paper);}
+  .poll-note{font-family:'Courier Prime',monospace; font-size:10.5px; color:var(--ink-soft); margin-top:8px;}
+
+  /* QUIZ */
+  .quiz-box{max-width:640px; margin:0 auto;}
+  .quiz-progress{font-family:'Courier Prime',monospace; font-size:11px; color:var(--ink-soft); margin-bottom:10px; text-align:center;}
+  .quiz-question{font-family:'Baloo Da 2',sans-serif; font-size:18px; margin-bottom:16px; text-align:center; line-height:1.4;}
+  .quiz-options{display:flex; flex-direction:column; gap:10px;}
+  .quiz-options button{text-align:left; font-family:'Noto Serif Bengali',serif; font-size:14.5px; padding:12px 16px; border:1.5px solid var(--rule-strong); background:var(--paper3); cursor:pointer; line-height:1.5;}
+  .quiz-options button:hover{background:var(--ink); color:var(--paper); border-color:var(--ink);}
+  .quiz-result{text-align:center;}
+  .quiz-result h4{font-family:'Baloo Da 2',sans-serif; font-size:22px; color:var(--red); margin-bottom:10px;}
+  .quiz-result p{font-size:14.5px; line-height:1.75; margin-bottom:16px;}
+
+  /* SPEECH GENERATOR */
+  .speech-box{border:1px solid var(--rule-strong); background:var(--paper3); padding:20px 22px; font-family:'Tiro Bangla',serif; font-style:italic; font-size:15.5px; line-height:1.85; min-height:90px; position:relative;}
+  .speech-box::before{content:"❝"; font-family:Georgia,serif; font-style:normal; font-size:34px; color:var(--red); opacity:0.4; position:absolute; top:2px; left:8px;}
+  .speech-controls{display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;}
+
+  /* WORD GAME */
+  .wb-clue{font-size:13px; margin-bottom:12px; line-height:1.6; color:var(--ink-soft);}
+  .wb-tiles{display:flex; gap:6px; margin-bottom:14px; flex-wrap:wrap;}
+  .wb-tile{min-width:34px; height:38px; padding:0 4px; border:1.5px solid var(--ink); display:flex; align-items:center; justify-content:center; font-family:'Baloo Da 2',sans-serif; font-weight:700; font-size:16px; background:var(--paper3); cursor:pointer; user-select:none; transition:transform 0.1s ease;}
+  .wb-tile:hover{transform:translateY(-2px);}
+  .wb-tile.used{opacity:0.2; pointer-events:none;}
+  .wb-tile.shake{animation:shake 0.25s ease;}
+  @keyframes shake{ 0%,100%{transform:translateX(0);} 25%{transform:translateX(-4px);} 75%{transform:translateX(4px);} }
+  .wb-answer{display:flex; gap:6px; margin-bottom:12px; flex-wrap:wrap;}
+  .wb-slot{min-width:34px; height:38px; padding:0 4px; border-bottom:2px solid var(--ink); display:flex; align-items:center; justify-content:center; font-family:'Baloo Da 2',sans-serif; font-weight:700; font-size:16px; color:var(--red);}
+  .wb-msg{font-family:'Courier Prime',monospace; font-size:12px; min-height:16px; margin-bottom:10px;}
+  .wb-msg.correct{color:var(--olive);}
+
+  /* CLASSIFIEDS */
   .classy-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
   @media (max-width:760px){ .classy-grid{grid-template-columns:1fr;} }
   .ad{border:1px dashed var(--rule); padding:10px 14px; margin-bottom:10px; font-size:13.5px; line-height:1.6;}
   .ad b{font-family:'Baloo Da 2',sans-serif; font-size:14px;}
-  .game-box{border:2.5px solid var(--ink); padding:16px; position:relative; background:rgba(255,255,255,0.2);}
-  .game-box::before{content:"পাজল কর্নার"; position:absolute; top:-11px; left:14px; background:var(--paper); padding:0 8px; font-family:'Courier Prime',monospace; font-size:10px; letter-spacing:0.1em; color:var(--red);}
-  .game-title{font-family:'Baloo Da 2',sans-serif; font-size:18px; margin:6px 0 4px;}
-  .game-desc{font-size:13px; color:var(--ink-soft); margin-bottom:10px; line-height:1.6;}
-  #gameCanvasWrap{position:relative; width:100%; height:220px; background:
-      linear-gradient(180deg, rgba(92,107,71,0.08), rgba(92,107,71,0.15));
-    border:1px solid var(--rule); overflow:hidden; cursor:crosshair;}
-  .politician{
-    position:absolute; width:46px; height:46px; border-radius:50%;
-    background:var(--paper2); border:2px solid var(--ink); display:flex; align-items:center; justify-content:center;
-    font-size:22px; cursor:pointer; user-select:none; transition:transform 0.08s ease;
-  }
-  .politician:active{transform:scale(0.85);}
-  .game-hud{display:flex; justify-content:space-between; align-items:center; margin-top:10px; font-family:'Courier Prime',monospace; font-size:12px;}
-  .game-hud button{
-    font-family:'Courier Prime',monospace; font-size:11px; letter-spacing:0.05em; background:var(--ink); color:var(--paper);
-    border:none; padding:7px 14px; cursor:pointer; text-transform:uppercase;
-  }
-  .game-hud button:hover{background:var(--red);}
-  .score-pop{position:absolute; font-family:'Courier Prime',monospace; font-weight:700; font-size:13px; color:var(--red); pointer-events:none; animation:floatup 0.7s ease-out forwards;}
-  @keyframes floatup{ to{ transform:translateY(-30px); opacity:0; } }
+
+  /* RVF GAME */
+  .rvf-box{max-width:540px; margin:0 auto;}
+  .rvf-progress{font-family:'Courier Prime',monospace; font-size:11px; text-align:center; color:var(--ink-soft); margin-bottom:10px;}
+  .rvf-card{border:1px solid var(--rule-strong); background:var(--paper3); padding:20px; text-align:center; font-family:'Baloo Da 2',sans-serif; font-size:16px; min-height:76px; display:flex; align-items:center; justify-content:center; margin-bottom:12px; line-height:1.4;}
+  .rvf-feedback{text-align:center; font-family:'Courier Prime',monospace; font-size:12px; min-height:18px; margin-bottom:10px;}
+  .rvf-feedback.correct{color:var(--olive);}
+  .rvf-feedback.wrong{color:var(--red);}
+  .rvf-buttons{display:flex; gap:10px; justify-content:center;}
+  .rvf-buttons button{flex:1; max-width:170px; padding:12px 8px; font-family:'Courier Prime',monospace; border:2px solid var(--ink); background:var(--paper); cursor:pointer; font-size:13px;}
+  .rvf-buttons button:hover{background:var(--ink); color:var(--paper);}
+  .rvf-verdict{font-family:'Tiro Bangla',serif; font-style:italic; font-weight:400; font-size:13px; color:var(--ink-soft); display:block; margin-top:10px; line-height:1.6;}
+  .rvf-restart-wrap{text-align:center;}
+
+  /* TOAST */
+  .toast{position:fixed; bottom:22px; left:50%; transform:translateX(-50%); background:var(--ink); color:var(--paper); padding:11px 20px; font-family:'Courier Prime',monospace; font-size:12px; border-radius:2px; opacity:0; pointer-events:none; transition:opacity 0.3s ease; z-index:1000; max-width:86vw; text-align:center;}
+  .toast.show{opacity:1;}
 
   /* FOOTER */
   footer{text-align:center; padding:30px 0 10px; border-top:4px double var(--ink); margin-top:20px; font-family:'Courier Prime',monospace; font-size:11px; color:var(--ink-soft); letter-spacing:0.05em;}
@@ -128,55 +233,95 @@
 </head>
 <body>
 <div class="grain"></div>
-<div class="coffee-ring" style="top:180px; right:4%;"></div>
-<div class="coffee-ring" style="width:80px; height:80px; bottom:400px; left:2%;"></div>
+<div class="toast" id="toast"></div>
+<div class="coffee-ring" style="top:340px; right:4%;"></div>
+<div class="coffee-ring" style="width:80px; height:80px; bottom:700px; left:2%;"></div>
+
+<div class="navstrip">
+  <a href="#lead-story">প্রধান সংবাদ</a>
+  <a href="#desh-bidesh">দেশ-বিদেশ</a>
+  <a href="#komishon">সংস্কার কমিশন</a>
+  <a href="#purbavash">পূর্বাভাস</a>
+  <a href="#probashi-corner">প্রবাসী কর্নার</a>
+  <a href="#rashifol">রাশিফল</a>
+  <a href="#jorip">জরিপ</a>
+  <a href="#quiz">কুইজ</a>
+  <a href="#vashon">ভাষণ</a>
+  <a href="#rvf-game">খেলা</a>
+</div>
 
 <div class="wrap">
+  <div class="wrap-inner">
 
   <div class="topbar">
-    <span>সংখ্যা ৪৭ • বর্ষ ৭</span>
-    <span>মূল্য: ৩ টাকা (বাকিতে চলিবে না)</span>
-    <span>আজ, ৭ আগস্ট ২০২৬</span>
+    <span>সংখ্যা ৪৯ • বর্ধিত সংস্করণ</span>
+    <span>মূল্য: ৩ টাকা (বাকিতে চলিবে না, ধারেও না)</span>
+    <span>আজ, ৮ আগস্ট ২০২৬</span>
   </div>
 
   <div class="masthead">
+    <div class="ornament">❦ ❦ ❦</div>
     <div class="eyebrow">সত্য প্রকাশে অবিচল, লাভে অটল</div>
     <h1>সাপ্তাহিক অদ্ভুতুড়ে</h1>
-    <div class="sub">"যাহা শুনি নাই, তাহাই ছাপি" — প্রতিষ্ঠাকাল অজানা, সম্ভবত মঙ্গলবার</div>
+    <div class="sub">"যাহা শুনি নাই, তাহাই ছাপি" — প্রতিষ্ঠাকাল অজানা, সম্ভবত এক মঙ্গলবার লোডশেডিং-এর সময়</div>
     <div class="maskrow">
       <span>সম্পাদক: জনৈক ক্ষুব্ধ নাগরিক</span>
+      <span>প্রধান কার্যালয়: একটি চায়ের দোকানের তৃতীয় বেঞ্চি</span>
       <span>প্রচার সংখ্যা: ৪১১ কপি (তন্মধ্যে ৩৯৮টি নিজের বাসায়)</span>
     </div>
   </div>
 
+  <div class="editorial-notice">
+    <b>সম্পাদকীয় বিজ্ঞপ্তি</b>
+    গত সংখ্যা প্রকাশের পর কিছু পাঠক অভিযোগ করেছিলেন যে রসিকতাগুলো ঠিক জমেনি। সম্পাদকীয় বোর্ড (অর্থাৎ একজন ব্যক্তি, একটি বেঞ্চি) বিষয়টি অত্যন্ত গুরুত্বের সাথে বিবেচনা করেছে — এই সংখ্যায় রসিকতার মাত্রা, পরিমাণ ও তীক্ষ্ণতা, তিনটিই বাড়ানো হয়েছে, সাথে যোগ হয়েছে পাঁচটি নতুন ইন্টারঅ্যাক্টিভ বিভাগ। অভিযোগ অব্যাহত থাকলে সরাসরি সেই একই বেঞ্চিতে জানাবেন।
+  </div>
+
+  <div class="ticker-outer">
+    <div class="ticker-label">শেষ খবর</div>
+    <div class="ticker-track">
+      <div class="ticker-move" id="tickerMove">
+        <span>নির্বাচনী প্রতিশ্রুতির খসড়া দ্বিতীয়বারের মতো "শীঘ্রই আসিতেছে" পর্যায়ে উন্নীত।</span>
+        <span>এক ব্যক্তি ফেসবুকে দেশপ্রেম দেখাইয়া অতঃপর ভিপিএন খুঁজিতে থাকেন, বিস্তারিত ভেতরে।</span>
+        <span>টকশোতে চারজন বিশেষজ্ঞ একমত হইলেন যে তাহারা একমত নন।</span>
+        <span>জাতীয় সংসদ ভবনের সামনের রাস্তায় খানাখন্দ মেরামত, ভেতরেরগুলো নিয়ে কেহ কথা বলেন নাই।</span>
+        <span>এক নেতা "জনগণের পাশে আছি" বলিয়া সভা শেষে জনগণের বিপরীত দিকে গমন করিলেন।</span>
+        <span>নতুন একটি সংস্কার কমিশন গঠনের গুঞ্জন, বিষয়বস্তু ঠিক হয় নাই, নামকরণ প্রায় শেষ।</span>
+        <span>লোডশেডিং সময়সূচি প্রকাশিত হইয়াছে, মানিয়া চলিবে কিনা তাহা লোডশেডিং নিজেও জানে না।</span>
+        <span>একটি কমিটি গঠনের দাবিতে আরেকটি কমিটি গঠিত হইয়াছে।</span>
+        <span>চা-দোকানে আজ বিনামূল্যে রাজনৈতিক পরামর্শ দেওয়া হইতেছে, শর্ত প্রযোজ্য।</span>
+        <span>যানজটে আটকা পড়া এক ব্যক্তি সাময়িক দার্শনিক হইয়া উঠিলেন, গাড়ি ছাড়িবামাত্র পুনরায় স্বাভাবিক হন।</span>
+      </div>
+    </div>
+  </div>
+
   <!-- LEAD STORY -->
-  <div class="lead">
+  <div class="lead" id="lead-story">
     <div>
       <div class="kicker">প্রধান সংবাদ · একচেটিয়া</div>
       <h2 class="headline">নগরীর প্রতিটি চায়ের দোকানে একযোগে "রাজনীতি বিশেষজ্ঞ" পাওয়া গেছে, প্রশাসন হতবাক</h2>
-      <p class="dek">গবেষকদের দাবি, চা-চক্রে প্রাপ্ত জ্ঞানের পরিমাণ বিশ্ববিদ্যালয়ের সামষ্টিক জ্ঞানের চেয়ে বেশি, তবে সিদ্ধান্তহীনতার হারও সমান।</p>
-      <div class="byline">লিখেছেন — নিজস্ব প্রতিবেদক, যিনি নিজেও একজন সন্দেহভাজন</div>
+      <p class="dek">গবেষকদের দাবি, চা-চক্রে প্রাপ্ত জ্ঞানের পরিমাণ বিশ্ববিদ্যালয়ের সামষ্টিক জ্ঞানের চেয়ে বেশি, তবে সিদ্ধান্তহীনতার হারও ঠিক ততটাই বেশি।</p>
+      <div class="byline">লিখেছেন — নিজস্ব প্রতিবেদক, যিনি নিজেও একজন সন্দেহভাজন বিশেষজ্ঞ</div>
       <div class="body-cols">
-        <p class="drop">রাজধানীর অলিগলিতে গতকাল এক নজিরবিহীন দৃশ্যের অবতারণা হয় — প্রতিটি চায়ের দোকানের বেঞ্চিতে বসা প্রতিটি মানুষই হঠাৎ নিজেকে দেশের অর্থনীতি, বৈদেশিক নীতি এবং ক্রিকেট নির্বাচনের একচ্ছত্র বিশেষজ্ঞ হিসেবে ঘোষণা করেন। স্থানীয় প্রশাসন বিষয়টিকে "নিয়ন্ত্রণের বাইরে জ্ঞানবৃদ্ধি" আখ্যা দিয়ে একটি জরুরি বৈঠক ডেকেছে, যদিও বৈঠকের কার্যবিবরণী নিয়ে কেউ একমত হতে পারেননি।</p>
-        <p>প্রত্যক্ষদর্শীরা জানান, আলোচনার সিংহভাগ জুড়ে ছিল "যদি আমাকে ক্ষমতায় বসানো হতো" জাতীয় অনুমান, যার কোনো বাস্তব ভিত্তি নেই বটে, কিন্তু আত্মবিশ্বাসের কোনো ঘাটতিও নেই। একজন আলোচক তো রীতিমতো দ্বিতীয় কাপ চায়ের বিনিময়ে "সম্পূর্ণ বাজেট পুনর্গঠনের রূপরেখা" পেশ করে ফেলেন।</p>
-        <p>অর্থনীতিবিদরা এই ঘটনাকে "মৌখিক জিডিপি" নামে একটি নতুন সূচক দিয়ে ব্যাখ্যা করার চেষ্টা করছেন, যদিও তাদের নিজেদের হিসাব অনুযায়ী এই সূচকও কোনো এক অজানা চা-দোকানে ইতিমধ্যে বিতর্কিত হয়ে গেছে।</p>
+        <p class="drop">রাজধানীর অলিগলিতে গতকাল এক নজিরবিহীন দৃশ্যের অবতারণা হয় — প্রতিটি চায়ের দোকানের বেঞ্চিতে বসা প্রতিটি মানুষই হঠাৎ নিজেকে দেশের অর্থনীতি, বৈদেশিক নীতি এবং ফেব্রুয়ারির নির্বাচনী ফলাফলের একচ্ছত্র বিশেষজ্ঞ হিসেবে ঘোষণা করেন। স্থানীয় প্রশাসন বিষয়টিকে "নিয়ন্ত্রণের বাইরে জ্ঞানবৃদ্ধি" আখ্যা দিয়ে একটি জরুরি বৈঠক ডেকেছে, যদিও বৈঠকের কার্যবিবরণী নিয়ে কেউ একমত হতে পারেননি — যা অনেকের মতে বৈঠকটিকে দেশের সবচেয়ে বাস্তবসম্মত সরকারি আয়োজনে পরিণত করেছে।</p>
+        <p>প্রত্যক্ষদর্শীরা জানান, আলোচনার সিংহভাগ জুড়ে ছিল "যদি আমাকে ক্ষমতায় বসানো হতো" জাতীয় অনুমান, যার কোনো বাস্তব ভিত্তি নেই বটে, কিন্তু আত্মবিশ্বাসের কোনো ঘাটতিও নেই। একজন আলোচক তো রীতিমতো দ্বিতীয় কাপ চায়ের বিনিময়ে "সম্পূর্ণ বাজেট পুনর্গঠনের রূপরেখা" পেশ করে ফেলেন, এবং তৃতীয় কাপের বিনিময়ে সেই রূপরেখা প্রত্যাখ্যান করে সম্পূর্ণ নতুন একটি রূপরেখা দেন।</p>
+        <p>অর্থনীতিবিদরা এই ঘটনাকে "মৌখিক জিডিপি" নামে একটি নতুন সূচক দিয়ে ব্যাখ্যা করার চেষ্টা করছেন, যদিও তাদের নিজেদের হিসাব অনুযায়ী এই সূচকও কোনো এক অজানা চা-দোকানে ইতিমধ্যে বিতর্কিত হয়ে গেছে এবং একটি সংশোধনী প্রস্তাব পাশ হয়েছে চতুর্থ বেঞ্চিতে, যা পঞ্চম বেঞ্চি এখনো মানতে রাজি নয়।</p>
       </div>
     </div>
-    <aside class="sidebox">
+    <aside class="sidebox" data-label="রম্য টীকা">
       <h3>সম্পাদকীয় মন্তব্য</h3>
-      <p>আমরা মনে করি এই আবিষ্কার দেশের জন্য সুসংবাদ। যেখানে প্রতিটি নাগরিক নিজেই একজন উপদেষ্টা, সেখানে সরকার গঠনের আর প্রয়োজন কী? বরং একটি জাতীয় চা-দোকান সংসদ গঠনের প্রস্তাব রইলো — কোরাম হবে যখন তিন কাপ চা একসাথে ঠান্ডা হবে।</p>
-      <p>আমাদের আশঙ্কা শুধু একটাই: এই বিশেষজ্ঞরা যদি কখনো সত্যিই ক্ষমতায় আসেন, তাহলে চা-দোকানে বসার জায়গাটাই বা কে দখল করবে?</p>
+      <p>আমরা মনে করি এই আবিষ্কার দেশের জন্য সুসংবাদ। যেখানে প্রতিটি নাগরিক নিজেই একজন উপদেষ্টা, সেখানে সরকার গঠনের আর প্রয়োজন কী? বরং একটি জাতীয় চা-দোকান সংসদ গঠনের প্রস্তাব রইলো — কোরাম হবে যখন তিন কাপ চা একসাথে ঠান্ডা হবে, বাজেট পাশ হবে যখন দোকানি ধারে বিরক্ত হয়ে নিজেই একটা প্রস্তাব দেবেন।</p>
+      <p>আমাদের আশঙ্কা শুধু একটাই: এই বিশেষজ্ঞরা যদি কখনো সত্যিই ক্ষমতায় আসেন, তাহলে চা-দোকানে বসার বেঞ্চিটাই বা কে দখল করবে? এই প্রশ্নের উত্তর খুঁজতে নিচে একটি জরিপ ও একটি কুইজ দুটোই রাখা হলো।</p>
       <div class="stamp">সম্পাদক<br>অনুমোদিত</div>
     </aside>
   </div>
 
   <!-- SECOND TIER STORIES -->
-  <div class="section-title">দেশ-বিদেশ <span class="tag">পৃষ্ঠা ২–৩ থেকে সংক্ষেপিত</span></div>
+  <div class="section-title" id="desh-bidesh">দেশ-বিদেশ <span class="tag">পৃষ্ঠা ২–৩ থেকে সংক্ষেপিত</span></div>
   <div class="stories">
     <div class="story">
-      <div class="k">রাজনীতি</div>
-      <h4>মন্ত্রী বললেন "সব ঠিক আছে", জনগণ প্রথমবারের মতো দ্রুত দৌড়ানো শিখলো</h4>
-      <p>একটি সংবাদ সম্মেলনে সংশ্লিষ্ট মন্ত্রী তিনবার "পরিস্থিতি সম্পূর্ণ নিয়ন্ত্রণে" বলার পরপরই বাজারে নিত্যপণ্যের দাম ও মানুষের রক্তচাপ একযোগে বৃদ্ধি পায়। বিশেষজ্ঞরা এটিকে কাকতালীয় বলতে অস্বীকৃতি জানিয়েছেন।</p>
+      <div class="k">নির্বাচন</div>
+      <h4>প্রার্থীদের প্রতিশ্রুতির তালিকা এত দীর্ঘ যে এখন সেটি নিজেই একটি খসড়া সংবিধান হিসেবে বিবেচিত হচ্ছে</h4>
+      <p>সংশ্লিষ্ট সূত্র জানায়, তালিকার শেষ পাতায় পৌঁছাতে পৌঁছাতে ভোটারদের পরবর্তী নির্বাচনের প্রচারণা শুরু হয়ে যাবে বলে একটি আশঙ্কাজনক পূর্বাভাস দেওয়া হয়েছে।</p>
     </div>
     <div class="story">
       <div class="k">প্রযুক্তি</div>
@@ -184,137 +329,710 @@
       <p>দোকানিরা দাবি করছেন এটি একটি দার্শনিক পরীক্ষা — সংযোগের অস্তিত্ব না থাকা সত্ত্বেও সংযোগের অনুভূতি বজায় রাখা যায় কিনা, তা যাচাই করাই লক্ষ্য।</p>
     </div>
     <div class="story">
-      <div class="k">সংস্কৃতি</div>
-      <h4>একটি কবি আবার "সুশীল সমাজ"-কে চিঠি লিখেছেন, চিঠিটি ডাকবাক্সেই বার্ধক্যে উপনীত</h4>
-      <p>চিঠিতে যা লেখা ছিল তা প্রকাশযোগ্য নয় বলে আমাদের প্রতিবেদক জানিয়েছেন, কারণ সততা এখনো এই দেশে একটি সেন্সরযোগ্য বিষয়।</p>
+      <div class="k">টকশো বিশ্লেষণ</div>
+      <h4>একই ব্যক্তি চার বছরে পাঁচটি ভিন্ন দল সম্পর্কে "আমি প্রথম থেকেই বলেছিলাম" বলার রেকর্ড গড়লেন</h4>
+      <p>রেকর্ডটি যাচাই করা সম্ভব হয়নি, কারণ প্রতিবারই তিনি ঠিক কী বলেছিলেন তা কেউ মনে করতে পারছেন না — তিনি নিজেও না।</p>
+    </div>
+    <div class="story">
+      <div class="k">সামাজিক</div>
+      <h4>একটি "কমিটি গঠন করা উচিত" মন্তব্যের প্রতিক্রিয়ায় একটি কমিটি গঠন করা হয়েছে</h4>
+      <p>কমিটির প্রথম সিদ্ধান্ত: কমিটি গঠনের প্রক্রিয়া পর্যালোচনার জন্য আরেকটি উপ-কমিটি প্রয়োজন। বৈঠক মুলতবি।</p>
+    </div>
+    <div class="story">
+      <div class="k">অর্থনীতি</div>
+      <h4>নিত্যপণ্যের দাম কমেছে বলে ঘোষণা আসার ঠিক পরদিনই বাজারে গিয়ে সেই ঘোষণা যাচাই করতে গিয়ে তিনজন হতাশ হলেন</h4>
+      <p>বিক্রেতারা জানান, দাম কমার খবরটি সত্য, তবে তা পাশের বাজারে প্রযোজ্য, যেই বাজারটি ঠিক কোথায় তা এখনো শনাক্ত করা যায়নি।</p>
+    </div>
+  </div>
+
+  <!-- REFORM COMMISSION TRACKER -->
+  <div class="section-title" id="komishon">সংস্কার কমিশন ট্র্যাকার <span class="tag">পৃষ্ঠা ৪, সরকারি প্রজ্ঞাপন বিভাগ</span></div>
+  <p class="section-intro">বাংলাদেশে ইতিমধ্যে অন্তত এগারোটি সরকারি সংস্কার কমিশন প্রকৃতপক্ষে গঠিত হয়েছে — নির্বাচন থেকে গণমাধ্যম পর্যন্ত, প্রায় প্রতিটি খাতে। আমরা ভাবলাম, তাহলে বাকি খাতগুলো বাদ পড়লো কেন? নিচের তালিকায় প্রথমে আসল এগারোটি, তারপর বোতাম চাপলেই আমাদের সম্পাদকীয় বোর্ড (সেই একই বেঞ্চি) আপনার জন্য পরবর্তী সম্ভাব্য, সম্পূর্ণ কাল্পনিক কমিশনের নাম বাতলে দেবে।</p>
+  <div class="tag-box" data-label="কমিশন ট্র্যাকার">
+    <div class="commission-counter">মোট গঠিত কমিশন (আনুমানিক): <span id="commCount">১১</span></div>
+    <div class="commission-list" id="commList"></div>
+    <button class="btn-dark" id="commBtn">নতুন কমিশন গঠন করুন</button>
+    <div class="comm-byline">তথ্য সংগ্রহে: একজন ক্লান্ত গবেষক, যিনি এগারোটি কমিশনের নাম ইতিমধ্যে মুখস্থ করে ফেলেছেন।</div>
+  </div>
+
+  <!-- WEATHER / TRAFFIC FORECAST -->
+  <div class="section-title" id="purbavash">আজকের বিদ্যুৎ ও যানজট পূর্বাভাস <span class="tag">পৃষ্ঠা ৫, নাগরিক দুর্ভোগ বিভাগ</span></div>
+  <p class="section-intro">নির্ভুলতার মাত্রা: চোখ বন্ধ করে ঢিল ছোড়ার সমতুল্য। তবু প্রকাশ করা হলো, কারণ পত্রিকায় একটা পূর্বাভাস বিভাগ থাকা ভদ্রতার লক্ষণ।</p>
+  <div style="text-align:center; margin-bottom:6px;"><button class="btn-dark" id="weatherReroll">পূর্বাভাস হালনাগাদ করুন</button></div>
+  <div class="weather-row">
+    <div class="weather-slot">
+      <div class="ws-time">সকাল</div>
+      <div class="ws-icon">💡</div>
+      <div class="ws-cat">বিদ্যুৎ</div>
+      <p class="w-pred" data-pool="সম্ভাবনা কম, তবে অভিজ্ঞতা বলছে দুপুরেই আসল খেলা শুরু হবে।||স্বাভাবিক থাকার একটা মিথ্যা আশ্বাস আপাতত পাওয়া যাচ্ছে।">সম্ভাবনা কম, তবে অভিজ্ঞতা বলছে দুপুরেই আসল খেলা শুরু হবে।</p>
+      <div class="ws-cat">যানজট</div>
+      <p class="w-pred" data-pool="স্কুলগামী রিকশার দখলে প্রধান সড়ক।||অফিসগামী মানুষের ধৈর্যের প্রথম পরীক্ষা শুরু।">স্কুলগামী রিকশার দখলে প্রধান সড়ক।</p>
+    </div>
+    <div class="weather-slot">
+      <div class="ws-time">দুপুর</div>
+      <div class="ws-icon">🌑</div>
+      <div class="ws-cat">বিদ্যুৎ</div>
+      <p class="w-pred" data-pool="একবার যাবে, ফিরবে কিনা কেউ নিশ্চিত করে বলতে পারছে না।||ফ্যান বন্ধ, প্রার্থনা চালু।">একবার যাবে, ফিরবে কিনা কেউ নিশ্চিত করে বলতে পারছে না।</p>
+      <div class="ws-cat">যানজট</div>
+      <p class="w-pred" data-pool="যানজট এখন কার্যত একটি স্থায়ী স্থাপনা, আলাদা অনুমোদনের প্রয়োজন নেই।||রিকশা, বাস আর ধৈর্য — তিনটাই সমান গতিতে থমকে আছে।">যানজট এখন কার্যত একটি স্থায়ী স্থাপনা, আলাদা অনুমোদনের প্রয়োজন নেই।</p>
+    </div>
+    <div class="weather-slot">
+      <div class="ws-time">বিকাল</div>
+      <div class="ws-icon">💡</div>
+      <div class="ws-cat">বিদ্যুৎ</div>
+      <p class="w-pred" data-pool="লোডশেডিং সময়সূচি অনুযায়ী চলছে, অর্থাৎ এটি কারো জানা নেই।||একবার গেলে ফেরার পরিকল্পনা গোপন রাখা হয়েছে।">লোডশেডিং সময়সূচি অনুযায়ী চলছে, অর্থাৎ এটি কারো জানা নেই।</p>
+      <div class="ws-cat">যানজট</div>
+      <p class="w-pred" data-pool="স্কুল ছুটির সাথে অফিস ছুটি মিলে গিয়ে একটি মহাকাব্যিক জট তৈরি হয়েছে।||প্রতিটি সিগন্যাল আজ একেকটা দার্শনিক প্রশ্ন হয়ে দাঁড়িয়েছে।">স্কুল ছুটির সাথে অফিস ছুটি মিলে গিয়ে একটি মহাকাব্যিক জট তৈরি হয়েছে।</p>
+    </div>
+    <div class="weather-slot">
+      <div class="ws-time">সন্ধ্যা</div>
+      <div class="ws-icon">🌑</div>
+      <div class="ws-cat">বিদ্যুৎ</div>
+      <p class="w-pred" data-pool="ঠিক খাবার সময়েই চলে যাওয়ার ঐতিহ্যবাহী রীতি আজও বহাল আছে।||মোমবাতি বিক্রেতাদের জন্য আজ একটি শুভ সন্ধ্যা।">ঠিক খাবার সময়েই চলে যাওয়ার ঐতিহ্যবাহী রীতি আজও বহাল আছে।</p>
+      <div class="ws-cat">যানজট</div>
+      <p class="w-pred" data-pool="বাসায় ফেরার তাড়ায় সবাই মিলে সম্মিলিতভাবে না-নড়ার অনুশীলন করছেন।||হর্ন বাজানো আজ একটি সামষ্টিক সংগীত পরিবেশনায় রূপ নিয়েছে।">বাসায় ফেরার তাড়ায় সবাই মিলে সম্মিলিতভাবে না-নড়ার অনুশীলন করছেন।</p>
+    </div>
+    <div class="weather-slot">
+      <div class="ws-time">রাত</div>
+      <div class="ws-icon">💡</div>
+      <div class="ws-cat">বিদ্যুৎ</div>
+      <p class="w-pred" data-pool="ঘুমানোর ঠিক আগে আরও একবার আপনার ধৈর্যের পরীক্ষা নেওয়া হবে।||আজকের শেষ চমকটি এখনো বাকি থাকতে পারে।">ঘুমানোর ঠিক আগে আরও একবার আপনার ধৈর্যের পরীক্ষা নেওয়া হবে।</p>
+      <div class="ws-cat">যানজট</div>
+      <p class="w-pred" data-pool="রাস্তা অবশেষে ফাঁকা, কারণ সবাই ইতিমধ্যে ক্লান্ত হয়ে বাসায় পৌঁছে গেছেন।||অবশেষে একটি প্রতিশোধমূলক নীরবতা নেমে এসেছে।">রাস্তা অবশেষে ফাঁকা, কারণ সবাই ইতিমধ্যে ক্লান্ত হয়ে বাসায় পৌঁছে গেছেন।</p>
+    </div>
+  </div>
+
+  <!-- PROBASHI CORNER -->
+  <div class="section-title" id="probashi-corner">প্রবাসী কর্নার <span class="tag">বিদেশ থেকে বিশেষ আলোকপ্রাপ্তি</span></div>
+  <p class="section-intro">দেশে বসে থাকা অজ্ঞ জনগণকে বিদেশের জীবন সম্পর্কে নিয়মিত আলোকিত করে চলেছেন আমাদের কাল্পনিক প্রবাসী পাতা। চরিত্রগুলো সম্পূর্ণ মৌলিক ও কাল্পনিক। আজকের নির্বাচিত জ্ঞানকণা:</p>
+  <div class="probashi-wrap">
+    <div>
+      <div class="quote-card">
+        <div class="who">— জনৈক "স্ট্রাগল করা" প্রবাসী, দুবাই</div>
+        <p>দেশে থাকলে বুঝতে না, এখানে একটা রুটি কিনতেও হিসাব করতে হয় — যদিও গাড়িটা গত মাসেই আপগ্রেড করেছি, সেটা আলাদা বিষয়, প্লিজ প্রসঙ্গ পাল্টাবেন না।</p>
+      </div>
+      <div class="quote-card">
+        <div class="who">— এক "মাতৃভূমিকে ভালোবাসা" প্রবাসী, অজানা ইউরোপীয় শহর</div>
+        <p>দেশের মানুষ যদি এখানকার সিস্টেম দেখতো, তাহলে বুঝতো কেন আমি প্রতি ঈদে দেশে গিয়ে সবাইকে সিস্টেম বোঝাতে বাধ্য হই।</p>
+      </div>
+      <div class="quote-card">
+        <div class="who">— একজন "নিরপেক্ষ পর্যবেক্ষক" প্রবাসী, পরিচয় অনুল্লেখিত</div>
+        <p>আমি রাজনীতি নিয়ে কথা বলি না, শুধু ফ্যাক্ট তুলে ধরি — আর কাকতালীয়ভাবে সেই ফ্যাক্টগুলো সবসময় একই দিকে যায়।</p>
+      </div>
+    </div>
+    <div>
+      <div class="quote-card">
+        <div class="who">— একজন "ব্যাকপ্যাকারদের জন্য এই শহর না" বিশেষজ্ঞ</div>
+        <p>আপনারা বেড়াতে আসার আগে অন্তত গবেষণা করে আসবেন। সব কিছুর দাম বেশি জেনেও কেন আসেন, এই প্রশ্নের জবাব আমার কাছে নেই, তবে মন্তব্যে ঝগড়া করার সময় ঠিকই আছে।</p>
+      </div>
+      <div class="quote-card">
+        <div class="who">— সম্পাদকীয় সংযোজন</div>
+        <p>আমরা এই প্রবাসী ভাই-বোনদের প্রতি কৃতজ্ঞ। তারা না থাকলে আমরা কখনো জানতেই পারতাম না যে বিদেশের রাস্তাও পিচ দিয়ে বাঁধানো, আর সেটা যে কত বড় একটা অর্জন — তা বোঝাতে তাদের বিকল্প নেই।</p>
+      </div>
     </div>
   </div>
 
   <!-- HOROSCOPE -->
-  <div class="horo">
-    <div class="section-title">রাশিফল <span class="tag">নির্ভুলতার কোনো গ্যারান্টি নাই</span></div>
-    <div class="horo-grid">
-      <div class="horo-card"><h5>মেষ</h5><p>আজ কেউ আপনার মতামত চাইবে না, তবু আপনি দেবেন। এটাই আপনার নিয়তি, এবং আশেপাশের সবার শাস্তি।</p></div>
-      <div class="horo-card"><h5>বৃষ</h5><p>টাকা পয়সা নিয়ে দুশ্চিন্তা বাড়বে, কারণ টাকা পয়সাই ছিলো না — এটা নতুন কোনো খবর নয়।</p></div>
-      <div class="horo-card"><h5>মিথুন</h5><p>আজ দুইটা কথা বলে একটা রাখবেন, এটাই আপনার রাশির চিরায়ত বৈশিষ্ট্য। গর্বিত হোন।</p></div>
-      <div class="horo-card"><h5>কর্কট</h5><p>পুরনো একটা অভিমান আজ আবার মনে পড়বে। এবার অন্তত হোয়াটসঅ্যাপে "সিন" করে রেখে দেবেন না।</p></div>
-      <div class="horo-card"><h5>সিংহ</h5><p>নিজেকে প্রধান চরিত্র মনে হবে, বাকি সবাই যদিও জানে তারাই আসল গল্প।</p></div>
-      <div class="horo-card"><h5>কন্যা</h5><p>আজ কারো ভুল ধরিয়ে দেওয়ার মহান সুযোগ আসবে। সংযত থাকুন, নয়তো বন্ধু কমবে।</p></div>
-      <div class="horo-card"><h5>তুলা</h5><p>দুটো বিকল্পের মধ্যে একটা বেছে নিতে আজও সারাদিন লেগে যাবে। রাত অবধি সিদ্ধান্তহীনতাই আপনার আশ্রয়।</p></div>
-      <div class="horo-card"><h5>বৃশ্চিক</h5><p>কারো একটা কথায় আজ সারাদিন গা জ্বলবে। প্রতিশোধ নেবেন, তবে নীরবে ও ধীরে — যেমন আপনার অভ্যাস।</p></div>
-      <div class="horo-card"><h5>ধনু</h5><p>ভ্রমণযোগ আছে, তবে সম্ভবত শুধু বাসস্ট্যান্ড থেকে বাসায়। স্বপ্ন দেখা যেতেই পারে।</p></div>
-      <div class="horo-card"><h5>মকর</h5><p>কাজের চাপ বাড়বে, তবু "একটু পরে করছি" বলাটাই আজকের একমাত্র প্রকৃত পরিকল্পনা।</p></div>
-      <div class="horo-card"><h5>কুম্ভ</h5><p>নতুন একটা তত্ত্ব মাথায় আসবে যা কেউ শুনতে চাইবে না। তবু বলবেন, কারণ আপনি তো কুম্ভ।</p></div>
-      <div class="horo-card"><h5>মীন</h5><p>আজ আবেগের বন্যা আসবে, ছোট্ট একটা রিলস দেখেও চোখ ভিজে যেতে পারে। স্বাভাবিক ব্যাপার, চিন্তার কিছু নাই।</p></div>
+  <div class="section-title" id="rashifol">রাশিফল <span class="tag">পৃষ্ঠা ৬, নির্ভুলতার কোনো গ্যারান্টি নাই</span></div>
+  <div class="horo-controls"><button class="btn-dark" id="horoReroll">নতুন ভবিষ্যদ্বাণী দেখুন</button></div>
+  <div class="horo-grid">
+    <div class="horo-card"><h5>মেষ</h5><p class="horo-fortune" data-pool="আজ কেউ আপনার মতামত চাইবে না, তবু আপনি দেবেন। এটাই আপনার নিয়তি।||একটা তর্কে জেতার জন্য আজ সাতটা যুক্তি বানাবেন, ছয়টাই ভুল হবে।||তাড়াহুড়ো করে একটা সিদ্ধান্ত নেবেন, পরে সেটাকেই সাহসী পদক্ষেপ বলে চালাবেন।">আজ কেউ আপনার মতামত চাইবে না, তবু আপনি দেবেন। এটাই আপনার নিয়তি।</p></div>
+    <div class="horo-card"><h5>বৃষ</h5><p class="horo-fortune" data-pool="টাকা পয়সা নিয়ে দুশ্চিন্তা বাড়বে, কারণ টাকা পয়সাই ছিলো না।||আজ কেউ ধার চাইবে, আপনি দেখি বলে বিষয়টা কবরস্থ করবেন।||খাওয়া নিয়ে আজ একটু বেশি খরচ হবে, বাজেট শব্দটা আপাতত ভুলে যান।">টাকা পয়সা নিয়ে দুশ্চিন্তা বাড়বে, কারণ টাকা পয়সাই ছিলো না।</p></div>
+    <div class="horo-card"><h5>মিথুন</h5><p class="horo-fortune" data-pool="আজ দুইটা কথা বলে একটা রাখবেন, এটাই আপনার রাশির চিরায়ত বৈশিষ্ট্য।||একসাথে তিনটা গ্রুপ চ্যাটে তিন রকম মতামত দেবেন, নিজেও খেয়াল করবেন না।||কারো একটা কথা শুনে সাথে সাথে মত পাল্টাবেন, পরে সেটাকেই নিজের বলে দাবি করবেন।">আজ দুইটা কথা বলে একটা রাখবেন, এটাই আপনার রাশির চিরায়ত বৈশিষ্ট্য।</p></div>
+    <div class="horo-card"><h5>কর্কট</h5><p class="horo-fortune" data-pool="পুরনো একটা অভিমান আজ আবার মনে পড়বে। সিন করে রেখে দেবেন না।||কারো মেসেজের জবাব দিতে দেরি করবেন, তারপর নিজেই আহত হবেন কেন জবাব আসছে না।||আজ কান্না পাবে অকারণে, পরে বুঝবেন কারণটা আসলে তিন দিন আগের।">পুরনো একটা অভিমান আজ আবার মনে পড়বে। সিন করে রেখে দেবেন না।</p></div>
+    <div class="horo-card"><h5>সিংহ</h5><p class="horo-fortune" data-pool="নিজেকে প্রধান চরিত্র মনে হবে, বাকি সবাই জানে তারাই আসল গল্প।||আজ একটা ছবি তুলে দশটা ফিল্টার লাগাবেন, তারপর নো ফিল্টার লিখে পোস্ট দেবেন।||কারো প্রশংসা না পেলে সারাদিন মন খারাপ থাকবে, স্বীকার করবেন না কাউকে।">নিজেকে প্রধান চরিত্র মনে হবে, বাকি সবাই জানে তারাই আসল গল্প।</p></div>
+    <div class="horo-card"><h5>কন্যা</h5><p class="horo-fortune" data-pool="আজ কারো ভুল ধরিয়ে দেওয়ার মহান সুযোগ আসবে। সংযত থাকুন।||কারো বানানের ভুল দেখে রাতের ঘুম নষ্ট হবে, নিজের ভুলগুলো ক্ষমাসুন্দর দৃষ্টিতে দেখবেন।||একটা তালিকা বানাবেন, তারপর তালিকা বানানো নিয়েই আরেকটা তালিকা বানাবেন।">আজ কারো ভুল ধরিয়ে দেওয়ার মহান সুযোগ আসবে। সংযত থাকুন।</p></div>
+    <div class="horo-card"><h5>তুলা</h5><p class="horo-fortune" data-pool="দুটো বিকল্পের মধ্যে একটা বেছে নিতে আজও সারাদিন লেগে যাবে।||মেনুতে কী খাবেন ঠিক করতে করতেই দোকান বন্ধ হয়ে যাবে।||দুই বন্ধুর ঝগড়ায় দুইজনকেই সমর্থন করার চেষ্টা করবেন, ব্যর্থ হবেন।">দুটো বিকল্পের মধ্যে একটা বেছে নিতে আজও সারাদিন লেগে যাবে।</p></div>
+    <div class="horo-card"><h5>বৃশ্চিক</h5><p class="horo-fortune" data-pool="কারো একটা কথায় আজ সারাদিন গা জ্বলবে। প্রতিশোধ নেবেন নীরবে।||পুরনো একটা ঘটনা আজ হঠাৎ মনে করিয়ে দেবেন কাউকে, ঠিক যখন সে ভুলে গিয়েছিল।||কারো সোশ্যাল মিডিয়া তিন বছর আগের পোস্ট পর্যন্ত ঘেঁটে ফেলবেন, নিজেও জানবেন না কেন।">কারো একটা কথায় আজ সারাদিন গা জ্বলবে। প্রতিশোধ নেবেন নীরবে।</p></div>
+    <div class="horo-card"><h5>ধনু</h5><p class="horo-fortune" data-pool="ভ্রমণযোগ আছে, তবে সম্ভবত শুধু বাসস্ট্যান্ড থেকে বাসায়।||একটা নতুন পরিকল্পনা করবেন, বাস্তবায়নের আগেই আরেকটা নতুন পরিকল্পনা চলে আসবে।||কাউকে বড় বড় স্বপ্নের কথা বলবেন, নিজেই ভুলে যাবেন পরের দিন।">ভ্রমণযোগ আছে, তবে সম্ভবত শুধু বাসস্ট্যান্ড থেকে বাসায়।</p></div>
+    <div class="horo-card"><h5>মকর</h5><p class="horo-fortune" data-pool="কাজের চাপ বাড়বে, তবু একটু পরে করছি বলাটাই আজকের একমাত্র পরিকল্পনা।||আজ একটা ডেডলাইন মিস করবেন, পরে সেটাকে কৌশলগত বিলম্ব বলে ব্যাখ্যা দেবেন।||সবাইকে শৃঙ্খলার উপদেশ দেবেন, নিজের ডেস্কটা এখনো গোছানো হয়নি।">কাজের চাপ বাড়বে, তবু একটু পরে করছি বলাটাই আজকের একমাত্র পরিকল্পনা।</p></div>
+    <div class="horo-card"><h5>কুম্ভ</h5><p class="horo-fortune" data-pool="নতুন একটা তত্ত্ব মাথায় আসবে যা কেউ শুনতে চাইবে না। তবু বলবেন।||একটা অদ্ভুত আইডিয়া নিয়ে আজ তিনজনকে বিরক্ত করবেন, কেউই উৎসাহ দেখাবে না।||সবার থেকে আলাদা হওয়ার চেষ্টায় আজ এমন কিছু করবেন যা আসলে সবাই করে।">নতুন একটা তত্ত্ব মাথায় আসবে যা কেউ শুনতে চাইবে না। তবু বলবেন।</p></div>
+    <div class="horo-card"><h5>মীন</h5><p class="horo-fortune" data-pool="আজ আবেগের বন্যা আসবে, ছোট্ট একটা রিলস দেখেও চোখ ভিজে যেতে পারে।||একটা পুরনো গান শুনে সারাদিনের মুড নষ্ট হয়ে যাবে, তারপর গানটাই আবার চালাবেন।||বাস্তবতা এড়িয়ে দিবাস্বপ্নে ডুবে থাকবেন, আজকের কাজের তালিকা অক্ষত থাকবে।">আজ আবেগের বন্যা আসবে, ছোট্ট একটা রিলস দেখেও চোখ ভিজে যেতে পারে।</p></div>
+  </div>
+
+  <!-- POLL -->
+  <div class="section-title" id="jorip">জরিপ <span class="tag">নমুনা: সেই একই দশজন প্রতিবেশী</span></div>
+  <div class="poll-box">
+    <div class="poll-q">প্রশ্ন: "সব ঠিক হয়ে যাবে" কথাটা শুনলে আপনার প্রথম প্রতিক্রিয়া কী?</div>
+    <div class="poll-bar-row">
+      <div class="poll-bar-label">সন্দিহান হাসি দেই</div>
+      <div class="poll-bar-track"><div class="poll-bar-fill" style="width:47%"></div></div>
+      <div class="poll-bar-pct">৪৭%</div>
+      <button class="poll-vote-btn" data-opt="সন্দিহান হাসি">✓</button>
+    </div>
+    <div class="poll-bar-row">
+      <div class="poll-bar-label">গ্রুপ চ্যাটে স্ক্রিনশট পাঠাই</div>
+      <div class="poll-bar-track"><div class="poll-bar-fill" style="width:28%"></div></div>
+      <div class="poll-bar-pct">২৮%</div>
+      <button class="poll-vote-btn" data-opt="স্ক্রিনশট পাঠানো">✓</button>
+    </div>
+    <div class="poll-bar-row">
+      <div class="poll-bar-label">চা ঠান্ডা হয়ে যায়, খেয়ালই থাকে না</div>
+      <div class="poll-bar-track"><div class="poll-bar-fill" style="width:17%"></div></div>
+      <div class="poll-bar-pct">১৭%</div>
+      <button class="poll-vote-btn" data-opt="চা ঠান্ডা হওয়া">✓</button>
+    </div>
+    <div class="poll-bar-row">
+      <div class="poll-bar-label">সত্যিই বিশ্বাস করি (নমুনা: ২ জন, উভয়েই আত্মীয় নন)</div>
+      <div class="poll-bar-track"><div class="poll-bar-fill" style="width:8%"></div></div>
+      <div class="poll-bar-pct">৮%</div>
+      <button class="poll-vote-btn" data-opt="সত্যিই বিশ্বাস করা">✓</button>
+    </div>
+    <div class="poll-note">* জরিপ পদ্ধতি: সম্পাদক নিজে হেঁটে গিয়ে জিজ্ঞেস করেছেন। মার্জিন অফ এরর: সম্পূর্ণ সাহসের অভাব।</div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="section-title" id="quiz">আপনি আসলে কোন প্রজাতির বিশেষজ্ঞ? <span class="tag">পৃষ্ঠা ৭, পাঠক পরীক্ষা ও বিনোদন</span></div>
+  <p class="section-intro">পাঁচটি প্রশ্নের একটি বৈজ্ঞানিক(?) পরীক্ষা। কোনো ভুল উত্তর নেই, শুধু বিভিন্ন মাত্রার সততা আছে।</p>
+  <div class="tag-box quiz-box" data-label="ব্যক্তিত্ব পরীক্ষা">
+    <div class="quiz-progress" id="quizProgress"></div>
+    <div class="quiz-question" id="quizQuestion"></div>
+    <div class="quiz-options" id="quizOptions"></div>
+    <div class="quiz-result" id="quizResult" style="display:none;"></div>
+  </div>
+
+  <!-- SPEECH GENERATOR -->
+  <div class="section-title" id="vashon">ভাষণ জেনারেটর <span class="tag">পৃষ্ঠা ৮, সম্পাদকীয় সহায়ক টুল</span></div>
+  <p class="section-intro">টকশোর আগে ভাষণ তৈরি করতে সময় নেই? আমাদের জেনারেটর ঠিক আসল রাজনৈতিক বাগাড়ম্বরের ধাঁচেই তৈরি করে দেবে — অর্থহীন, তবে সম্পূর্ণ আত্মবিশ্বাসী। বোতাম চাপুন যতবার খুশি, প্রতিবার নতুন সংস্করণ।</p>
+  <div class="tag-box" data-label="ভাষণ জেনারেটর">
+    <div class="speech-box" id="speechBox">বোতামে চাপুন, ভাষণ শুরু হোক।</div>
+    <div class="speech-controls">
+      <button class="btn-dark" id="speechGenBtn">ভাষণ তৈরি করুন</button>
+      <button class="btn-dark" id="speechCopyBtn">কপি করুন</button>
     </div>
   </div>
 
-  <!-- CLASSIFIEDS + GAME -->
-  <div class="classifieds">
-    <div class="section-title">শ্রেণীবদ্ধ বিজ্ঞাপন ও পাজল <span class="tag">পৃষ্ঠা শেষ, তবু গুরুত্বপূর্ণ</span></div>
-    <div class="classy-grid">
-      <div>
-        <div class="ad"><b>বিক্রয় হইবে:</b> একটি অব্যবহৃত বিবেক। অবস্থা প্রায় নতুন, কারণ কখনো ব্যবহারই করা হয়নি। আগ্রহীরা যোগাযোগ করুন — মন্ত্রণালয়ের করিডোরে।</div>
-        <div class="ad"><b>প্রয়োজন:</b> একজন সৎ ঠিকাদার। পূর্ব অভিজ্ঞতা না থাকিলেও চলিবে, কারণ এই পদে অভিজ্ঞতা পাওয়াই দুষ্কর।</div>
-        <div class="ad"><b>হারানো বিজ্ঞপ্তি:</b> গত নির্বাচনের প্রতিশ্রুতির একটি তালিকা হারাইয়াছে। প্রাপ্তিস্থান জানা থাকিলেও কেউ জানাইবেন না বলিয়া ধারণা করা যায়।</div>
-        <div class="ad"><b>ভাড়া হইবে:</b> একটি নীরবতা। যেকোনো টকশোতে ব্যবহারযোগ্য। প্রতিমাসে নবায়নযোগ্য, তবে চাহিদা প্রচুর।</div>
-      </div>
+  <!-- CLASSIFIEDS + WORD GAME -->
+  <div class="section-title" id="khela">শ্রেণীবদ্ধ বিজ্ঞাপন ও শব্দ সাজান <span class="tag">পৃষ্ঠা শেষ, তবু গুরুত্বপূর্ণ</span></div>
+  <div class="classy-grid">
+    <div>
+      <div class="ad"><b>বিক্রয় হইবে:</b> একটি অব্যবহৃত বিবেক। অবস্থা প্রায় নতুন, কারণ কখনো ব্যবহারই করা হয়নি। আগ্রহীরা যোগাযোগ করুন — মন্ত্রণালয়ের করিডোরে।</div>
+      <div class="ad"><b>প্রয়োজন:</b> একজন সৎ ঠিকাদার। পূর্ব অভিজ্ঞতা না থাকিলেও চলিবে, কারণ এই পদে অভিজ্ঞতা পাওয়াই দুষ্কর।</div>
+      <div class="ad"><b>হারানো বিজ্ঞপ্তি:</b> গত নির্বাচনের প্রতিশ্রুতির একটি সম্পূর্ণ তালিকা হারাইয়াছে। প্রাপ্তিস্থান মোটামুটি জানা থাকিলেও, স্বীকার করিতে কাহারও আগ্রহ নাই।</div>
+      <div class="ad"><b>ভাড়া হইবে:</b> একটি নীরবতা। যেকোনো টকশোতে ব্যবহারযোগ্য, বিশেষত অস্বস্তিকর প্রশ্নের পর। প্রতিমাসে নবায়নযোগ্য, চাহিদা প্রচুর।</div>
+      <div class="ad"><b>বিনিময়:</b> একটি পুরাতন আত্মবিশ্বাস দিয়ে একটি নতুন যুক্তি নেওয়া হইবে। শর্ত: যুক্তিটি অন্তত একবার প্রমাণসহ হইতে হইবে।</div>
+    </div>
+    <div class="tag-box" data-label="শব্দ সাজান">
+      <div class="wb-clue" id="wbClue"></div>
+      <div class="wb-tiles" id="wbTiles"></div>
+      <div class="wb-answer" id="wbAnswer"></div>
+      <div class="wb-msg" id="wbMsg"></div>
+      <button class="btn-dark" id="wbNext">পরবর্তী শব্দ</button>
+    </div>
+  </div>
 
-      <div class="game-box">
-        <div class="game-title">"ধরি মাছ, না ছুঁই পানি" — সরকারি সংস্করণ</div>
-        <div class="game-desc">নেতারা প্রশ্ন এড়িয়ে পালাচ্ছেন। মাউস/আঙুল দিয়ে চেপে ধরুন, প্রতিটি ধরায় ১ পয়েন্ট। ৩০ সেকেন্ডে সর্বোচ্চ স্কোর গড়ুন — একজন প্রকৃত সাংবাদিকের মতো!</div>
-        <div id="gameCanvasWrap"></div>
-        <div class="game-hud">
-          <span id="scoreText">স্কোর: ০ · সময়: ৩০</span>
-          <button id="startBtn">শুরু করুন</button>
-        </div>
-      </div>
+  <!-- REAL OR FAKE GAME -->
+  <div class="section-title" id="rvf-game">আসল নাকি বানানো? <span class="tag">গবেষণাভিত্তিক সত্য-যাচাই খেলা</span></div>
+  <p class="section-intro">সবগুলো নাম আমাদের গবেষণা থেকে নেওয়া — কিছু সত্যিকারের সরকারি সংস্কার কমিশন, কিছু আমাদের সম্পাদকীয় বোর্ডের কল্পনা। বারোটি রাউন্ডে বলুন কোনটা কোনটা। সতর্কতা: স্কোর কম হলে এর দায় আপনার নয়, বাস্তবতার।</p>
+  <div class="tag-box rvf-box" data-label="আসল নাকি বানানো?">
+    <div class="rvf-progress" id="rvfProgress"></div>
+    <div class="rvf-card" id="rvfCard"></div>
+    <div class="rvf-feedback" id="rvfFeedback"></div>
+    <div class="rvf-buttons" id="rvfButtons">
+      <button id="rvfRealBtn">✅ আসল কমিশন</button>
+      <button id="rvfFakeBtn">❌ বানানো</button>
+    </div>
+    <div class="rvf-restart-wrap">
+      <button class="btn-dark" id="rvfRestartBtn" style="display:none;">আবার খেলুন</button>
     </div>
   </div>
 
   <footer>
-    <div class="disclaimer">দ্রষ্টব্য: এই পত্রিকার কোনো সংবাদই প্রকৃতপক্ষে সত্য নয়, তবে কোনোটাই সম্পূর্ণ মিথ্যাও নয় — ঠিক যেমন বাস্তব জীবনের অধিকাংশ ঘোষণা।</div>
-    <div>© সাপ্তাহিক অদ্ভুতুড়ে · মুদ্রিত কল্পনায়, বিতরিত বিরক্তিতে · সকল অধিকার সংরক্ষিত, তবে কেউ দাবি করলে ছেড়েও দেওয়া হইবে</div>
+    <div class="disclaimer">দ্রষ্টব্য: এই পত্রিকার কোনো সংবাদই প্রকৃতপক্ষে সত্য নয়, তবে কোনোটাই সম্পূর্ণ মিথ্যাও নয় — ঠিক যেমন বাস্তব জীবনের অধিকাংশ সরকারি ঘোষণা। "আসল নাকি বানানো" খেলার সবগুলো "আসল" নাম প্রকৃত সরকারি সূত্র থেকে যাচাই করা; "বানানো" নামগুলো সম্পূর্ণ কাল্পনিক ও সন্তোষজনকভাবে অর্থহীন।</div>
+    <div>© সাপ্তাহিক অদ্ভুতুড়ে · মুদ্রিত কল্পনায়, বিতরিত বিরক্তিতে · সকল অধিকার সংরক্ষিত, তবে কেউ জোর দিয়ে দাবি করিলে ছাড়িয়াও দেওয়া হইবে</div>
   </footer>
 
+  </div>
 </div>
 
 <script>
 (function(){
-  const wrap = document.getElementById('gameCanvasWrap');
-  const scoreText = document.getElementById('scoreText');
-  const startBtn = document.getElementById('startBtn');
-  const faces = ['🤥','🙈','🫥','😬','🤐','🙊'];
-  let score = 0, timeLeft = 30, timerId = null, spawnId = null, running = false;
+  "use strict";
 
-  function rand(min,max){ return Math.random()*(max-min)+min; }
+  /* ---------- HELPERS ---------- */
+  function toBn(n){
+    var map = {'0':'০','1':'১','2':'২','3':'৩','4':'৪','5':'৫','6':'৬','7':'৭','8':'৮','9':'৯'};
+    return String(n).split('').map(function(ch){ return map.hasOwnProperty(ch) ? map[ch] : ch; }).join('');
+  }
+  function shuffle(arr){
+    for(var i = arr.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i+1));
+      var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    }
+    return arr;
+  }
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    if(!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
 
-  function spawnPolitician(){
-    if(!running) return;
-    const el = document.createElement('div');
-    el.className = 'politician';
-    el.textContent = faces[Math.floor(Math.random()*faces.length)];
-    const w = wrap.clientWidth, h = wrap.clientHeight;
-    const x = rand(6, Math.max(6, w-52));
-    const y = rand(6, Math.max(6, h-52));
-    el.style.left = x+'px';
-    el.style.top = y+'px';
-    let caught = false;
-    const life = setTimeout(()=>{ if(!caught && el.parentNode) el.remove(); }, 1300);
-    el.addEventListener('pointerdown', (e)=>{
-      if(caught) return;
-      caught = true;
-      clearTimeout(life);
-      score++;
-      scoreText.textContent = 'স্কোর: '+score+' · সময়: '+timeLeft;
-      const pop = document.createElement('div');
-      pop.className = 'score-pop';
-      pop.textContent = '+১ ধরা পড়লো!';
-      pop.style.left = x+'px';
-      pop.style.top = y+'px';
-      wrap.appendChild(pop);
-      setTimeout(()=>pop.remove(), 720);
-      el.remove();
+  /* ---------- TICKER SHUFFLE ---------- */
+  function initTicker(){
+    var track = document.getElementById('tickerMove');
+    if(!track) return;
+    var spans = Array.prototype.slice.call(track.querySelectorAll('span'));
+    var texts = spans.map(function(s){ return s.textContent; });
+    shuffle(texts);
+    track.innerHTML = texts.map(function(t){ return '<span>' + t + '</span>'; }).join('');
+  }
+
+  /* ---------- GENERIC CYCLER (horoscope / weather reroll) ---------- */
+  function makeCycler(itemsSelector, buttonId){
+    var btn = document.getElementById(buttonId);
+    if(!btn) return;
+    var items = Array.prototype.slice.call(document.querySelectorAll(itemsSelector));
+    if(items.length === 0) return;
+    var pools = items.map(function(el){
+      var raw = el.getAttribute('data-pool') || '';
+      return raw.split('||');
     });
-    wrap.appendChild(el);
+    var idx = 0;
+    function render(){
+      items.forEach(function(el, i){
+        var pool = pools[i];
+        if(pool && pool.length){ el.textContent = pool[idx % pool.length]; }
+      });
+    }
+    btn.addEventListener('click', function(){
+      idx++;
+      render();
+    });
   }
 
-  function startGame(){
-    if(running) return;
-    running = true;
-    score = 0; timeLeft = 30;
-    scoreText.textContent = 'স্কোর: ০ · সময়: ৩০';
-    startBtn.textContent = 'চলছে...';
-    startBtn.disabled = true;
-    wrap.innerHTML = '';
-    spawnId = setInterval(spawnPolitician, 650);
-    timerId = setInterval(()=>{
-      timeLeft--;
-      scoreText.textContent = 'স্কোর: '+score+' · সময়: '+timeLeft;
-      if(timeLeft <= 0){
-        endGame();
+  /* ---------- POLL VOTE ---------- */
+  function initPoll(){
+    var buttons = document.querySelectorAll('.poll-vote-btn');
+    buttons.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        showToast('ধন্যবাদ! আপনার ভোট গণনা করা হলো — ফলাফলে না হলেও, অন্তত আমাদের তালিকায়।');
+      });
+    });
+  }
+
+  /* ---------- COMMISSION TRACKER ---------- */
+  function initCommission(){
+    var REAL = [
+      "নির্বাচন ব্যবস্থা সংস্কার কমিশন",
+      "সংবিধান সংস্কার কমিশন",
+      "পুলিশ সংস্কার কমিশন",
+      "বিচার বিভাগ সংস্কার কমিশন",
+      "জনপ্রশাসন সংস্কার কমিশন",
+      "দুর্নীতি দমন কমিশন সংস্কার কমিশন",
+      "নারী বিষয়ক সংস্কার কমিশন",
+      "গণমাধ্যম সংস্কার কমিশন",
+      "স্বাস্থ্যখাত সংস্কার কমিশন",
+      "শ্রম সংস্কার কমিশন",
+      "স্থানীয় সরকার সংস্কার কমিশন"
+    ];
+    var SUBJECTS = [
+      "অফিসে দেরি করে আসার সৃজনশীল অজুহাত",
+      "মোবাইলে চার্জ কম দেখানোর ষড়যন্ত্র",
+      "বিয়ে বাড়িতে বেশি খাওয়ার নৈতিকতা",
+      "রিকশাচালকের সাথে দরদাম কৌশল",
+      "হোয়াটসঅ্যাপে টিক দিয়ে রিপ্লাই না দেওয়া",
+      "ক্লাসের পেছনের বেঞ্চে বসার অধিকার",
+      "ছবিতে ফিল্টার ব্যবহারের সীমা নির্ধারণ",
+      "প্রতিবেশীর ওয়াইফাই ব্যবহারের নৈতিক দিক",
+      "অতিরিক্ত পিয়াজি খাওয়ার স্বাস্থ্যবিধি",
+      "লিফটে আয়নার সামনে দাঁড়ানোর সময়সীমা",
+      "গ্রুপ প্রজেক্টে একজনের সব কাজ করার ন্যায্যতা",
+      "ঈদের আগের দিন কেনাকাটার তাড়াহুড়ো নিয়ন্ত্রণ"
+    ];
+    var FLAVORS = [
+      "মেয়াদ: ৬ মাস (ইতিমধ্যে দুইবার বর্ধিত)",
+      "মেয়াদ: শীঘ্রই প্রতিবেদন আসিতেছে",
+      "সদস্য সংখ্যা: ৯ জন, যাদের ৭ জন প্রথম বৈঠকেই দ্বিমত পোষণ করিয়াছেন",
+      "প্রতিবেদন জমার সময়সীমা: অনির্ধারিত",
+      "বাজেট: অনুমোদিত, বিতরণ প্রক্রিয়াধীন"
+    ];
+
+    var listEl = document.getElementById('commList');
+    var countEl = document.getElementById('commCount');
+    var btn = document.getElementById('commBtn');
+    if(!listEl || !countEl || !btn) return;
+
+    var count = REAL.length;
+    var usedSubjects = [];
+
+    REAL.forEach(function(name){
+      var div = document.createElement('div');
+      div.className = 'commission-item';
+      div.innerHTML = '<span class="ci-tag">প্রকৃত</span>' + name;
+      listEl.appendChild(div);
+    });
+    countEl.textContent = toBn(count);
+
+    function pickSubject(){
+      if(usedSubjects.length >= SUBJECTS.length) usedSubjects = [];
+      var remaining = SUBJECTS.filter(function(s){ return usedSubjects.indexOf(s) === -1; });
+      var pick = remaining[Math.floor(Math.random()*remaining.length)];
+      usedSubjects.push(pick);
+      return pick;
+    }
+
+    btn.addEventListener('click', function(){
+      count++;
+      countEl.textContent = toBn(count);
+      var subject = pickSubject();
+      var flavor = FLAVORS[Math.floor(Math.random()*FLAVORS.length)];
+      var div = document.createElement('div');
+      div.className = 'commission-item';
+      div.innerHTML = '<span class="ci-tag fake">কাল্পনিক</span>' + subject + ' সংস্কার কমিশন<span class="ci-flavor">' + flavor + '</span>';
+      listEl.insertBefore(div, listEl.firstChild);
+      while(listEl.children.length > 12){
+        listEl.removeChild(listEl.lastChild);
       }
-    }, 1000);
+    });
   }
 
-  function endGame(){
-    running = false;
-    clearInterval(timerId);
-    clearInterval(spawnId);
-    wrap.innerHTML = '';
-    const msg = document.createElement('div');
-    msg.style.cssText = 'display:flex;align-items:center;justify-content:center;height:100%;text-align:center;font-family:\'Baloo Da 2\',sans-serif;font-size:15px;padding:10px;';
-    let verdict;
-    if(score >= 18) verdict = 'অসাধারণ! আপনি জাতীয় পর্যায়ের অনুসন্ধানী সাংবাদিক হবার যোগ্য।';
-    else if(score >= 10) verdict = 'মন্দ নয়! তবে তারা এখনও দুয়েকটা প্রশ্ন এড়িয়ে গেছে।';
-    else verdict = 'তারা আপনাকেও এড়িয়ে গেলো! আবার চেষ্টা করুন, গণতন্ত্রের স্বার্থে।';
-    msg.innerHTML = 'চূড়ান্ত স্কোর: '+score+'<br><span style="font-family:\'Tiro Bangla\',serif;font-style:italic;font-weight:400;font-size:13px;color:var(--ink-soft)">'+verdict+'</span>';
-    wrap.appendChild(msg);
-    startBtn.textContent = 'আবার খেলুন';
-    startBtn.disabled = false;
+  /* ---------- QUIZ ---------- */
+  function initQuiz(){
+    var progressEl = document.getElementById('quizProgress');
+    var questionEl = document.getElementById('quizQuestion');
+    var optionsEl = document.getElementById('quizOptions');
+    var resultEl = document.getElementById('quizResult');
+    if(!progressEl || !questionEl || !optionsEl || !resultEl) return;
+
+    var QUIZ = [
+      {q:"ব্রেকিং নিউজ দেখলে আপনার প্রথম কাজ কী?", opts:[
+        {t:"বিস্তারিত বিশ্লেষণ সহ তিন প্যারাগ্রাফের স্ট্যাটাস দেই", p:"talkshow"},
+        {t:"চায়ের দোকানে ছুটে যাই, আসল আলোচনা তো ওখানেই হয়", p:"tea"},
+        {t:"স্টোরিতে শেয়ার দিয়ে লিখি, বিস্তারিত থ্রেড আসিতেছে", p:"fb"},
+        {t:"চ্যানেল পাল্টে নাটক দেখা শুরু করি", p:"silent"}
+      ]},
+      {q:"রাজনীতি নিয়ে আপনার জ্ঞানের প্রধান উৎস কী?", opts:[
+        {t:"রাত জেগে টকশো দেখা, খাতায় নোট নেওয়াসহ", p:"talkshow"},
+        {t:"পাশের বেঞ্চির আঙ্কেল, যিনি সবসময় ভেতরের খবর জানেন", p:"tea"},
+        {t:"গ্রুপে ঘোরাফেরা করা ভয়েস মেসেজ", p:"fb"},
+        {t:"কেউ কিছু বলার আগেই ঘুমিয়ে পড়ি", p:"silent"}
+      ]},
+      {q:"কেউ আপনার মতের বিরুদ্ধে গেলে আপনি কী করেন?", opts:[
+        {t:"একটা লিংক পাঠাই, যেটা নিজেও পুরোটা পড়িনি", p:"talkshow"},
+        {t:"বলি, তুমি বুঝবা না, আগে বয়স হোক", p:"tea"},
+        {t:"কমেন্টে যুদ্ধ শুরু করি, তারপর ব্লক দিয়ে জিতে যাই", p:"fb"},
+        {t:"মনে মনে দ্বিমত পোষণ করি, মুখে বলি ঠিকই বলেছো", p:"silent"}
+      ]},
+      {q:"পাঁচ বছর পর দেশ কেমন হবে বলে মনে করেন?", opts:[
+        {t:"সবকিছু নির্ভর করছে নীতিনির্ধারণী কাঠামোর উপর, গোছের একটা উত্তর দেই", p:"talkshow"},
+        {t:"আরে ভাই, আগে তো এই রাস্তাটা ঠিক হোক", p:"tea"},
+        {t:"একটা পোস্ট লিখি, হ্যাশট্যাগ দিয়ে ভরিয়ে ফেলি", p:"fb"},
+        {t:"দেখা যাক বলে চায়ে চুমুক দেই", p:"silent"}
+      ]},
+      {q:"ভোটের দিন সকালে আপনার পরিকল্পনা কী?", opts:[
+        {t:"লাইনে দাঁড়িয়েই সবাইকে বিশ্লেষণ শোনাই", p:"talkshow"},
+        {t:"লাইনেই একটা ছোটখাটো চায়ের আড্ডা বসিয়ে ফেলি", p:"tea"},
+        {t:"ভোট দিয়ে বেরিয়েই লাইভে চলে যাই", p:"fb"},
+        {t:"ভোট দিয়ে চুপচাপ বাসায় ফিরি, কাউকে কিছু বলি না", p:"silent"}
+      ]}
+    ];
+    var PERSONAS = {
+      talkshow: {title:"টকশো পণ্ডিত", desc:"আপনি প্রতিটি বিষয়ে মতামত দিতে পারেন, এমনকি যেগুলো নিয়ে মাত্র ৩০ সেকেন্ড আগে প্রথম শুনেছেন। বিশেষ ক্ষমতা: যেকোনো প্রশ্নকে আরেকটা প্রশ্ন দিয়ে উত্তর দেওয়া। সতর্কতা: চ্যানেল বদলালে মতও বদলে যেতে পারে।"},
+      tea: {title:"চা-দোকান বিশেষজ্ঞ", desc:"বেঞ্চিই আপনার সংসদ, দ্বিতীয় কাপ চা-ই আপনার বাজেট প্রস্তাব। আপনার বিশ্লেষণ কোনো ডিগ্রি ছাড়াই বিশ্ববিদ্যালয়ের অর্থনীতি বিভাগকে হার মানায় — অন্তত বেঞ্চিতে বসা বাকি চারজনের মতে।"},
+      fb: {title:"ফেসবুক বিপ্লবী", desc:"আপনার প্রতিটি পোস্ট একেকটা ইশতেহার, প্রতিটি স্টোরি একেকটা আন্দোলনের ডাক। বিপ্লব সাধারণত কমেন্ট বক্সেই সীমাবদ্ধ থাকে, তবে উদ্দেশ্য মহৎ। পরবর্তী ধাপ: হ্যাশট্যাগ থেকে বাস্তবে নামা।"},
+      silent: {title:"নীরব পর্যবেক্ষক", desc:"আপনি সব দেখেন, সব বোঝেন, কিছু বলেন না — ঠিক যেমন বুদ্ধিমান মানুষের করা উচিত, অথবা ঠিক যেমন ক্লান্ত মানুষের করা উচিত। পার্থক্যটা বোঝা কঠিন। আপনার নীরবতাই এখন সবচেয়ে বেশি জিজ্ঞাসিত প্রশ্ন।"}
+    };
+    var order = ['talkshow','tea','fb','silent'];
+    var idx = 0;
+    var tally = {talkshow:0, tea:0, fb:0, silent:0};
+
+    function render(){
+      resultEl.style.display = 'none';
+      questionEl.style.display = '';
+      optionsEl.style.display = '';
+      progressEl.textContent = 'প্রশ্ন ' + toBn(idx+1) + '/' + toBn(QUIZ.length);
+      var q = QUIZ[idx];
+      questionEl.textContent = q.q;
+      optionsEl.innerHTML = '';
+      q.opts.forEach(function(opt){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = opt.t;
+        b.addEventListener('click', function(){ answer(opt.p); });
+        optionsEl.appendChild(b);
+      });
+    }
+
+    function answer(p){
+      tally[p] = (tally[p] || 0) + 1;
+      idx++;
+      if(idx >= QUIZ.length){ showResult(); } else { render(); }
+    }
+
+    function showResult(){
+      var best = order[0];
+      var bestScore = -1;
+      order.forEach(function(k){
+        if(tally[k] > bestScore){ bestScore = tally[k]; best = k; }
+      });
+      var persona = PERSONAS[best];
+      progressEl.textContent = 'ফলাফল';
+      questionEl.style.display = 'none';
+      optionsEl.style.display = 'none';
+      resultEl.style.display = '';
+      resultEl.innerHTML = '<h4>উপাধি: ' + persona.title + '</h4><p>' + persona.desc + '</p>';
+      var restartBtn = document.createElement('button');
+      restartBtn.className = 'btn-dark';
+      restartBtn.type = 'button';
+      restartBtn.textContent = 'আবার চেষ্টা করুন';
+      restartBtn.addEventListener('click', function(){
+        idx = 0;
+        tally = {talkshow:0, tea:0, fb:0, silent:0};
+        render();
+      });
+      resultEl.appendChild(restartBtn);
+    }
+
+    render();
   }
 
-  startBtn.addEventListener('click', startGame);
+  /* ---------- SPEECH GENERATOR ---------- */
+  function initSpeech(){
+    var box = document.getElementById('speechBox');
+    var genBtn = document.getElementById('speechGenBtn');
+    var copyBtn = document.getElementById('speechCopyBtn');
+    if(!box || !genBtn || !copyBtn) return;
+
+    var OPENERS = ["শ্রদ্ধেয় উপস্থিতি,", "ভাই ও বোনেরা,", "আজ এই মঞ্চ থেকে স্পষ্ট করে বলতে চাই,", "প্রিয় স্বদেশবাসী,", "শুরুতেই সবাইকে আন্তরিক শুভেচ্ছা জানিয়ে বলছি,"];
+    var CLAIMS = ["আমরা ইতিমধ্যে নব্বই ভাগ কাজ সম্পন্ন করে ফেলেছি", "পরিসংখ্যান বলছে পরিস্থিতি আগের চেয়ে অনেক ভালো", "এই বিষয়ে একটি সুনির্দিষ্ট রূপরেখা প্রস্তুত হচ্ছে", "আমরা জনগণের প্রতিটি অনুভূতির মূল্য দিই", "এই প্রক্রিয়া এখন চূড়ান্ত পর্যায়ে রয়েছে"];
+    var METAPHORS = ["গাছের শিকড় যেমন মাটির গভীরে থাকে, আমাদের প্রতিশ্রুতিও তেমনি গভীরে প্রোথিত", "নদী যেমন বাঁক নিয়েও সাগরে পৌঁছায়, আমরাও ঠিক পৌঁছাবো", "রাত যত গভীর হোক, ভোর একদিন আসবেই", "একটি ইটও একদিনে দালান হয় না, তাই ধৈর্য ধরতে হবে", "ফসল বোনার পরই তো ফসল কাটতে হয়, তাড়াহুড়ো করলে চলবে না"];
+    var CLOSERS = ["এই মুহূর্তে এর চেয়ে বেশি বিস্তারিত বলা সমীচীন হবে না", "সময় হলে জাতি সবকিছু জানতে পারবে", "প্রশ্নটি গুরুত্বপূর্ণ, উত্তরটি আরও গুরুত্বপূর্ণ, তাই যথাসময়ে দেওয়া হবে", "এ বিষয়ে বিস্তারিত পরবর্তী সংবাদ সম্মেলনে জানানো হবে", "আপাতত এটুকুই বলবো, বাকিটা কর্মে প্রমাণ হবে"];
+
+    var lastText = '';
+    function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+
+    function generate(){
+      var text = pick(OPENERS) + ' ' + pick(CLAIMS) + '। ' + pick(METAPHORS) + '। ' + pick(CLOSERS) + '।';
+      lastText = text;
+      box.textContent = text;
+    }
+
+    genBtn.addEventListener('click', generate);
+    copyBtn.addEventListener('click', function(){
+      if(!lastText){ showToast('আগে একটা ভাষণ তৈরি করুন।'); return; }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(lastText).then(function(){
+          showToast('কপি হয়েছে! এবার নিজের নামে চালিয়ে দিন।');
+        }).catch(function(){
+          showToast('কপি করা গেলো না, ম্যানুয়ালি সিলেক্ট করে নিন।');
+        });
+      } else {
+        showToast('কপি করা গেলো না, ম্যানুয়ালি সিলেক্ট করে নিন।');
+      }
+    });
+  }
+
+  /* ---------- WORD UNSCRAMBLE GAME ---------- */
+  function initWordGame(){
+    var tilesEl = document.getElementById('wbTiles');
+    var answerEl = document.getElementById('wbAnswer');
+    var clueEl = document.getElementById('wbClue');
+    var msgEl = document.getElementById('wbMsg');
+    var nextBtn = document.getElementById('wbNext');
+    if(!tilesEl || !answerEl || !clueEl || !msgEl || !nextBtn) return;
+
+    var WORDS = [
+      {word:"টালবাহানা", hint:"প্রতিশ্রুতি না রাখার সবচেয়ে জনপ্রিয় জাতীয় কৌশল।"},
+      {word:"তেলবাজি", hint:"বসকে খুশি রাখার প্রাচীন ও চিরন্তন কৌশল।"},
+      {word:"লোডশেডিং", hint:"সন্ধ্যা হলেই না ডাকতেও চলে আসা এক অতিথি।"},
+      {word:"যানজট", hint:"রাস্তায় নামলেই বিনামূল্যে ধ্যানের সুযোগ।"},
+      {word:"কমিটি", hint:"যেকোনো সমস্যার প্রথম ও শেষ সমাধান, অন্তত কাগজে-কলমে।"}
+    ];
+    var wIdx = 0;
+    var clusters = [];
+    var order = [];
+    var nextNeeded = 0;
+
+    function graphemes(str){
+      try{
+        if(typeof Intl !== 'undefined' && Intl.Segmenter){
+          var seg = new Intl.Segmenter('bn', {granularity:'grapheme'});
+          var out = [];
+          var iter = seg.segment(str);
+          var it = iter[Symbol.iterator]();
+          var res = it.next();
+          while(!res.done){
+            out.push(res.value.segment);
+            res = it.next();
+          }
+          if(out.length > 0) return out;
+        }
+      }catch(e){}
+      return Array.from(str);
+    }
+
+    function setup(){
+      var current = WORDS[wIdx % WORDS.length];
+      clusters = graphemes(current.word);
+      order = clusters.map(function(_, i){ return i; });
+      shuffle(order);
+      var isSame = order.length > 1 && order.every(function(v, i){ return v === i; });
+      if(isSame){ shuffle(order); }
+
+      clueEl.textContent = 'ইঙ্গিত: ' + current.hint + ' (' + toBn(clusters.length) + ' অংশে বিভক্ত)';
+      msgEl.textContent = '';
+      msgEl.className = 'wb-msg';
+      nextNeeded = 0;
+
+      tilesEl.innerHTML = '';
+      order.forEach(function(origIdx){
+        var tile = document.createElement('div');
+        tile.className = 'wb-tile';
+        tile.textContent = clusters[origIdx];
+        tile.setAttribute('data-orig', String(origIdx));
+        tile.addEventListener('click', function(){ onTileClick(tile); });
+        tilesEl.appendChild(tile);
+      });
+
+      answerEl.innerHTML = '';
+      clusters.forEach(function(){
+        var slot = document.createElement('div');
+        slot.className = 'wb-slot';
+        slot.textContent = '';
+        answerEl.appendChild(slot);
+      });
+    }
+
+    function onTileClick(tile){
+      if(tile.getAttribute('data-used') === '1') return;
+      var orig = parseInt(tile.getAttribute('data-orig'), 10);
+      if(orig === nextNeeded){
+        tile.setAttribute('data-used', '1');
+        tile.classList.add('used');
+        var slots = answerEl.querySelectorAll('.wb-slot');
+        slots[nextNeeded].textContent = clusters[orig];
+        nextNeeded++;
+        if(nextNeeded === clusters.length){
+          msgEl.textContent = 'ঠিক আছে! শব্দটি হলো: ' + WORDS[wIdx % WORDS.length].word;
+          msgEl.className = 'wb-msg correct';
+        }
+      } else {
+        tile.classList.add('shake');
+        setTimeout(function(){ tile.classList.remove('shake'); }, 260);
+      }
+    }
+
+    nextBtn.addEventListener('click', function(){
+      wIdx++;
+      setup();
+    });
+
+    setup();
+  }
+
+  /* ---------- REAL OR FAKE GAME ---------- */
+  function initRVF(){
+    var cardEl = document.getElementById('rvfCard');
+    var progEl = document.getElementById('rvfProgress');
+    var fbEl = document.getElementById('rvfFeedback');
+    var realBtn = document.getElementById('rvfRealBtn');
+    var fakeBtn = document.getElementById('rvfFakeBtn');
+    var restartBtn = document.getElementById('rvfRestartBtn');
+    var buttonsWrap = document.getElementById('rvfButtons');
+    if(!cardEl || !progEl || !fbEl || !realBtn || !fakeBtn || !restartBtn || !buttonsWrap) return;
+
+    var REAL = [
+      "নির্বাচন ব্যবস্থা সংস্কার কমিশন",
+      "সংবিধান সংস্কার কমিশন",
+      "পুলিশ সংস্কার কমিশন",
+      "বিচার বিভাগ সংস্কার কমিশন",
+      "জনপ্রশাসন সংস্কার কমিশন",
+      "দুর্নীতি দমন কমিশন সংস্কার কমিশন",
+      "নারী বিষয়ক সংস্কার কমিশন",
+      "গণমাধ্যম সংস্কার কমিশন",
+      "স্বাস্থ্যখাত সংস্কার কমিশন",
+      "শ্রম সংস্কার কমিশন",
+      "স্থানীয় সরকার সংস্কার কমিশন"
+    ];
+    var FAKE = [
+      "চা-পানের শিষ্টাচার সংস্কার কমিশন",
+      "রিলস বানানোর নৈতিকতা সংস্কার কমিশন",
+      "লাইনে দাঁড়ানোর ধৈর্য সংস্কার কমিশন",
+      'গ্রুপ চ্যাটে "সিন" করার সংস্কৃতি সংস্কার কমিশন',
+      "ছাদে আড্ডা দেওয়ার অধিকার সংস্কার কমিশন",
+      "ভাত-ঘুম সুরক্ষা কমিশন",
+      "পাড়ার কুকুরদের রাত জাগা নিয়ন্ত্রণ কমিশন",
+      "বিয়ের দাওয়াতে দেরি করার অধিকার কমিশন",
+      "ফেসবুক বায়োতে জন্মতারিখ লুকানোর নীতিমালা কমিশন",
+      "ক্রিকেট খেলা দেখে টিভি বদলানোর সময়সীমা নির্ধারণ কমিশন"
+    ];
+    var TOTAL = 12;
+    var pool = [], qIdx = 0, score = 0;
+
+    function setup(){
+      var items = REAL.map(function(t){ return {t:t, real:true}; })
+        .concat(FAKE.map(function(t){ return {t:t, real:false}; }));
+      shuffle(items);
+      pool = items.slice(0, Math.min(TOTAL, items.length));
+      qIdx = 0; score = 0;
+      buttonsWrap.style.display = '';
+      restartBtn.style.display = 'none';
+      render();
+    }
+
+    function render(){
+      if(qIdx >= pool.length){ finish(); return; }
+      cardEl.textContent = pool[qIdx].t;
+      progEl.textContent = 'প্রশ্ন ' + toBn(qIdx+1) + '/' + toBn(pool.length) + ' · স্কোর: ' + toBn(score);
+      fbEl.textContent = '';
+      fbEl.className = 'rvf-feedback';
+    }
+
+    function answer(saysReal){
+      if(qIdx >= pool.length) return;
+      var cur = pool[qIdx];
+      var correct = (saysReal === cur.real);
+      if(correct){
+        score++;
+        fbEl.textContent = 'ঠিক ধরেছেন!';
+        fbEl.className = 'rvf-feedback correct';
+      } else {
+        fbEl.textContent = 'ভুল — এটা আসলে ' + (cur.real ? 'সত্যিকারের সরকারি কমিশন।' : 'সম্পূর্ণ কল্পিত।');
+        fbEl.className = 'rvf-feedback wrong';
+      }
+      qIdx++;
+      setTimeout(render, 750);
+    }
+
+    realBtn.addEventListener('click', function(){ answer(true); });
+    fakeBtn.addEventListener('click', function(){ answer(false); });
+
+    function finish(){
+      var verdict;
+      if(score >= 10){
+        verdict = 'চমৎকার! আপনি বাস্তবতা আর ব্যঙ্গের মধ্যে পার্থক্য এখনো ধরতে পারেন — যদিও বাংলাদেশে সেই পার্থক্যটা দিন দিন সরু হয়ে আসছে।';
+      } else if(score >= 6){
+        verdict = 'মন্দ না। তবে স্বীকার করতে হচ্ছে, বাস্তবতা আজকাল রসিকতার চেয়েও এগিয়ে আছে।';
+      } else {
+        verdict = 'বোঝা গেলো, বাস্তবতাকে ব্যঙ্গ থেকে আলাদা করা এখন প্রায় অসম্ভব — দোষ আপনার নয়, দোষ সময়ের।';
+      }
+      cardEl.innerHTML = 'চূড়ান্ত স্কোর: ' + toBn(score) + '/' + toBn(pool.length) + '<span class="rvf-verdict">' + verdict + '</span>';
+      progEl.textContent = '';
+      fbEl.textContent = '';
+      buttonsWrap.style.display = 'none';
+      restartBtn.style.display = '';
+    }
+
+    restartBtn.addEventListener('click', setup);
+
+    setup();
+  }
+
+  /* ---------- INIT ALL ---------- */
+  initTicker();
+  makeCycler('.horo-fortune', 'horoReroll');
+  makeCycler('.w-pred', 'weatherReroll');
+  initPoll();
+  initCommission();
+  initQuiz();
+  initSpeech();
+  initWordGame();
+  initRVF();
+
 })();
 </script>
 
