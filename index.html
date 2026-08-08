@@ -578,7 +578,31 @@
   </div>
 </div>
 
-<script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
+  import {
+    getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut,
+    updatePassword
+  } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
+  import {
+    getFirestore, doc, getDoc, setDoc
+  } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
+
+  // ---- Your Firebase project config ----
+  const firebaseConfig = {
+    apiKey: "AIzaSyDTCVYMIkbLviQizwYk5nUbRDTNYYqZlKk",
+    authDomain: "saptahik-odvutode.firebaseapp.com",
+    projectId: "saptahik-odvutode",
+    storageBucket: "saptahik-odvutode.firebasestorage.app",
+    messagingSenderId: "692118596289",
+    appId: "1:692118596289:web:6257d1f60baf79eb6e4240",
+    measurementId: "G-68ZMQCB5Z1"
+  };
+
+  var fbApp = initializeApp(firebaseConfig);
+  var fbAuth = getAuth(fbApp);
+  var fbDb = getFirestore(fbApp);
+
 (function(){
   "use strict";
 
@@ -610,46 +634,33 @@
   }
 
   /* ================= ADMIN / STORAGE LAYER =================
-     Single-admin editing, backed by window.storage (built into this
-     artifact host) instead of Firebase. Password check happens
-     client-side against a stored SHA-256 hash (private key, not shared),
-     so nothing sensitive sits in the page source. Content the admin
-     edits is saved to a SHARED storage key so every visitor sees the
-     latest version; the admin password/session itself is never shared.
+     Backed by real Firebase Auth (single admin account) + Firestore.
+     Content lives in one document (site/content) read with a single
+     one-shot getDoc (no persistent onSnapshot listener, so no ongoing
+     connection overhead) and written with setDoc on save. The page
+     renders default content immediately; Firestore content is fetched
+     in the background and swapped in once it arrives, so nothing
+     blocks first paint.
   ------------------------------------------------------------ */
-  var ADMIN_PW_KEY = 'admin_pw_hash_v1';
-  var CONTENT_KEY = 'site_content_v1';
-  var SESSION_FLAG = 'odvhuture_admin_session';
   var isAdmin = false;
+  var currentUser = null;
   var content = {}; // loaded/merged site content
-
-  async function sha256(text){
-    var enc = new TextEncoder().encode(text);
-    var buf = await crypto.subtle.digest('SHA-256', enc);
-    return Array.prototype.map.call(new Uint8Array(buf), function(b){
-      return b.toString(16).padStart(2,'0');
-    }).join('');
-  }
-
-  async function getStoredHash(){
-    try{
-      var res = await window.storage.get(ADMIN_PW_KEY, false);
-      return res ? res.value : null;
-    }catch(e){ return null; }
-  }
+  var CONTENT_DOC = ['site', 'content'];
 
   async function loadContent(){
     try{
-      var res = await window.storage.get(CONTENT_KEY, true);
-      if(res && res.value){
-        try{ content = JSON.parse(res.value); }catch(e){ content = {}; }
+      var ref = doc(fbDb, CONTENT_DOC[0], CONTENT_DOC[1]);
+      var snap = await getDoc(ref);
+      if(snap.exists()){
+        content = snap.data() || {};
       }
     }catch(e){ content = {}; }
   }
 
   async function saveContent(){
     try{
-      await window.storage.set(CONTENT_KEY, JSON.stringify(content), true);
+      var ref = doc(fbDb, CONTENT_DOC[0], CONTENT_DOC[1]);
+      await setDoc(ref, content, { merge: true });
       return true;
     }catch(e){ return false; }
   }
@@ -824,8 +835,8 @@
     });
   }
 
-  /* ---------- poll: persisted shared vote counts ---------- */
-  var POLL_KEY = 'poll_votes_v1';
+  /* ---------- poll: persisted shared vote counts (Firestore) ---------- */
+  var POLL_DOC = ['polls', 'main'];
   var POLL_VOTED_KEY = 'poll_voted_v1';
   var POLL_OPTIONS = [
     {id:'skeptic', label:'সন্দিহান হাসি দেই', base:47},
@@ -835,15 +846,16 @@
   ];
   async function getPollVotes(){
     try{
-      var res = await window.storage.get(POLL_KEY, true);
-      if(res && res.value){ return JSON.parse(res.value); }
+      var ref = doc(fbDb, POLL_DOC[0], POLL_DOC[1]);
+      var snap = await getDoc(ref);
+      if(snap.exists()){
+        var data = snap.data();
+        if(data && Object.keys(data).length) return data;
+      }
     }catch(e){}
     var init = {};
     POLL_OPTIONS.forEach(function(o){ init[o.id] = o.base; });
     return init;
-  }
-  function hasVoted(){
-    try{ return window.storage ? localStorage.getItem(POLL_VOTED_KEY) : null; }catch(e){ return null; }
   }
   async function initPoll(){
     var wrap = document.getElementById('pollRows');
@@ -873,7 +885,10 @@
           voted = id;
           try{ localStorage.setItem(POLL_VOTED_KEY, id); }catch(e){}
           render();
-          try{ await window.storage.set(POLL_KEY, JSON.stringify(votes), true); }catch(e){}
+          try{
+            var ref = doc(fbDb, POLL_DOC[0], POLL_DOC[1]);
+            await setDoc(ref, votes, { merge: true });
+          }catch(e){}
           showToast('ধন্যবাদ! আপনার ভোট গণনা করা হলো — ফলাফলে না হলেও, অন্তত আমাদের তালিকায়।');
         });
       });
@@ -1312,24 +1327,55 @@
     setup();
   }
 
-  /* ================= ADMIN UI ================= */
+  /* ================= ADMIN UI (Firebase Auth) =================
+     Single-admin gate: the FIRST account that ever signs in
+     successfully gets recorded as the allowed admin email in
+     Firestore (admin/config). Anyone else who somehow authenticates
+     later will NOT get edit rights unless their email matches that
+     record — see onAuthStateChanged below. Create the actual user
+     (email + password) in the Firebase Console under
+     Authentication > Users before first login; this page does not
+     self-register new accounts.
+  ------------------------------------------------------------ */
+  var ADMIN_CONFIG_DOC = ['admin', 'config'];
+
+  async function getAllowedAdminEmail(){
+    try{
+      var ref = doc(fbDb, ADMIN_CONFIG_DOC[0], ADMIN_CONFIG_DOC[1]);
+      var snap = await getDoc(ref);
+      if(snap.exists()){
+        var data = snap.data();
+        return data && data.email ? data.email : null;
+      }
+    }catch(e){}
+    return null;
+  }
+
+  async function claimAdminEmailIfUnset(email){
+    try{
+      var ref = doc(fbDb, ADMIN_CONFIG_DOC[0], ADMIN_CONFIG_DOC[1]);
+      var snap = await getDoc(ref);
+      if(!snap.exists() || !snap.data() || !snap.data().email){
+        await setDoc(ref, { email: email }, { merge: true });
+        return true;
+      }
+      return (snap.data().email === email);
+    }catch(e){ return false; }
+  }
+
   function renderAdminBar(){
     var slot = document.getElementById('adminBarSlot');
     if(!slot) return;
     if(!isAdmin){ slot.innerHTML = ''; return; }
     slot.innerHTML = '<div class="admin-bar">' +
-      '<span>✎ সম্পাদক মোড সক্রিয় — লেখাগুলোতে ক্লিক করে সরাসরি সম্পাদনা করুন</span>' +
+      '<span>✎ সম্পাদক মোড সক্রিয় (' + escapeHtml(currentUser ? currentUser.email : '') + ') — লেখাগুলোতে ক্লিক করে সরাসরি সম্পাদনা করুন</span>' +
       '<button type="button" id="adminChangePwBtn">পাসওয়ার্ড পরিবর্তন</button>' +
       '<button type="button" id="adminLogoutBtn">লগ-আউট</button>' +
       '</div>';
     var logoutBtn = document.getElementById('adminLogoutBtn');
     if(logoutBtn){
-      logoutBtn.addEventListener('click', function(){
-        isAdmin = false;
-        try{ sessionStorage.removeItem(SESSION_FLAG); }catch(e){}
-        document.body.classList.remove('admin-mode');
-        refreshEditableAttrs();
-        renderAdminBar();
+      logoutBtn.addEventListener('click', async function(){
+        try{ await signOut(fbAuth); }catch(e){}
         showToast('লগ-আউট হয়েছে।');
       });
     }
@@ -1346,8 +1392,9 @@
       '<div class="admin-modal">' +
         '<button type="button" class="close-x" aria-label="বন্ধ করুন">✕</button>' +
         '<h3>সম্পাদক প্রবেশ</h3>' +
-        '<p class="hint">শুধুমাত্র একজন সম্পাদকের জন্য। পাসওয়ার্ড না থাকলে প্রথমবার যেকোনো পাসওয়ার্ড দিয়েই সেট করে ফেলুন।</p>' +
-        '<input type="password" id="adminPwInput" placeholder="পাসওয়ার্ড লিখুন" autocomplete="current-password">' +
+        '<p class="hint">Firebase-এ তৈরি করা অ্যাডমিন ইমেইল ও পাসওয়ার্ড দিন।</p>' +
+        '<input type="email" id="adminEmailInput" placeholder="ইমেইল" autocomplete="username" style="width:100%;font-family:\'Courier Prime\',monospace;font-size:14px;padding:10px 12px;border:1.5px solid var(--rule-strong);background:var(--paper);color:var(--ink);margin-bottom:12px;">' +
+        '<input type="password" id="adminPwInput" placeholder="পাসওয়ার্ড" autocomplete="current-password">' +
         '<div class="err" id="adminErr"></div>' +
         '<div class="row">' +
           '<button type="button" class="btn-outline" id="adminCancelBtn">বাতিল</button>' +
@@ -1355,8 +1402,9 @@
         '</div>' +
       '</div>';
     document.body.appendChild(backdrop);
-    var input = document.getElementById('adminPwInput');
-    input.focus();
+    var emailInput = document.getElementById('adminEmailInput');
+    var pwInput = document.getElementById('adminPwInput');
+    emailInput.focus();
 
     function close(){ backdrop.remove(); }
     backdrop.querySelector('.close-x').addEventListener('click', close);
@@ -1364,41 +1412,28 @@
     backdrop.addEventListener('click', function(e){ if(e.target === backdrop) close(); });
 
     async function submit(){
-      var pw = input.value;
+      var email = emailInput.value.trim();
+      var pw = pwInput.value;
       var errEl = document.getElementById('adminErr');
-      if(!pw){ errEl.textContent = 'পাসওয়ার্ড লিখুন।'; return; }
-      var storedHash = await getStoredHash();
-      var hash = await sha256(pw);
-      if(!storedHash){
-        try{
-          await window.storage.set(ADMIN_PW_KEY, hash, false);
-        }catch(e){
-          errEl.textContent = 'সংরক্ষণ ব্যর্থ হয়েছে, আবার চেষ্টা করুন।';
-          return;
+      if(!email || !pw){ errEl.textContent = 'ইমেইল ও পাসওয়ার্ড দুটোই দিন।'; return; }
+      var submitBtn = document.getElementById('adminSubmitBtn');
+      submitBtn.disabled = true;
+      try{
+        await signInWithEmailAndPassword(fbAuth, email, pw);
+        close(); // onAuthStateChanged will finish the rest
+      }catch(e){
+        submitBtn.disabled = false;
+        if(e && e.code === 'auth/invalid-credential'){
+          errEl.textContent = 'ইমেইল বা পাসওয়ার্ড ভুল।';
+        } else if(e && e.code === 'auth/too-many-requests'){
+          errEl.textContent = 'অনেকবার চেষ্টা হয়েছে, একটু পরে আবার চেষ্টা করুন।';
+        } else {
+          errEl.textContent = 'প্রবেশ করা যায়নি। (' + (e && e.code ? e.code : 'unknown') + ')';
         }
-        isAdmin = true;
-        try{ sessionStorage.setItem(SESSION_FLAG, '1'); }catch(e){}
-        close();
-        document.body.classList.add('admin-mode');
-        refreshEditableAttrs();
-        renderAdminBar();
-        showToast('পাসওয়ার্ড সেট হলো এবং আপনি এখন সম্পাদক মোডে আছেন।');
-        return;
-      }
-      if(hash === storedHash){
-        isAdmin = true;
-        try{ sessionStorage.setItem(SESSION_FLAG, '1'); }catch(e){}
-        close();
-        document.body.classList.add('admin-mode');
-        refreshEditableAttrs();
-        renderAdminBar();
-        showToast('স্বাগতম, সম্পাদক।');
-      } else {
-        errEl.textContent = 'পাসওয়ার্ড ভুল হয়েছে।';
       }
     }
     document.getElementById('adminSubmitBtn').addEventListener('click', submit);
-    input.addEventListener('keydown', function(e){ if(e.key === 'Enter') submit(); });
+    pwInput.addEventListener('keydown', function(e){ if(e.key === 'Enter') submit(); });
   }
 
   function openChangePasswordModal(){
@@ -1408,8 +1443,8 @@
       '<div class="admin-modal">' +
         '<button type="button" class="close-x" aria-label="বন্ধ করুন">✕</button>' +
         '<h3>পাসওয়ার্ড পরিবর্তন</h3>' +
-        '<p class="hint">নতুন পাসওয়ার্ড দিন। এটি শুধু আপনার ব্রাউজারে সংরক্ষিত থাকবে না — শেয়ার্ড স্টোরেজে থাকবে, তাই যেকোনো ডিভাইস থেকে একই পাসওয়ার্ড দিয়ে প্রবেশ করা যাবে।</p>' +
-        '<input type="password" id="newPwInput" placeholder="নতুন পাসওয়ার্ড" autocomplete="new-password">' +
+        '<p class="hint">নতুন পাসওয়ার্ড দিন। এটি সরাসরি আপনার Firebase অ্যাকাউন্টে পরিবর্তিত হবে।</p>' +
+        '<input type="password" id="newPwInput" placeholder="নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" autocomplete="new-password">' +
         '<div class="err" id="pwErr"></div>' +
         '<div class="row">' +
           '<button type="button" class="btn-outline" id="pwCancelBtn">বাতিল</button>' +
@@ -1426,14 +1461,17 @@
     document.getElementById('pwSubmitBtn').addEventListener('click', async function(){
       var pw = input.value;
       var errEl = document.getElementById('pwErr');
-      if(!pw || pw.length < 4){ errEl.textContent = 'অন্তত ৪ অক্ষরের পাসওয়ার্ড দিন।'; return; }
-      var hash = await sha256(pw);
+      if(!pw || pw.length < 6){ errEl.textContent = 'অন্তত ৬ অক্ষরের পাসওয়ার্ড দিন।'; return; }
       try{
-        await window.storage.set(ADMIN_PW_KEY, hash, false);
+        await updatePassword(fbAuth.currentUser, pw);
         close();
         showToast('পাসওয়ার্ড পরিবর্তিত হয়েছে।');
       }catch(e){
-        errEl.textContent = 'সংরক্ষণ ব্যর্থ হয়েছে, আবার চেষ্টা করুন।';
+        if(e && e.code === 'auth/requires-recent-login'){
+          errEl.textContent = 'নিরাপত্তার জন্য আবার লগ-ইন করে তারপর চেষ্টা করুন।';
+        } else {
+          errEl.textContent = 'সংরক্ষণ ব্যর্থ হয়েছে, আবার চেষ্টা করুন।';
+        }
       }
     });
   }
@@ -1443,7 +1481,7 @@
     if(!btn) return;
     btn.addEventListener('click', function(){
       if(isAdmin){
-        document.getElementById('rvf-game') && window.scrollTo({top:0, behavior:'smooth'});
+        window.scrollTo({top:0, behavior:'smooth'});
       } else {
         openLoginModal();
       }
@@ -1453,15 +1491,13 @@
   /* ================= INIT ALL ================= */
   async function boot(){
     initEditableFields();
-    await loadContent();
-    applyContentToDom();
+    // Render default content immediately (no blocking on network).
     renderTicker();
     initTickerAdmin();
     renderStories();
     initStoryAdmin();
     makeCycler('.horo-fortune', 'horoReroll');
     makeCycler('.w-pred', 'weatherReroll');
-    await initPoll();
     initCommission();
     initQuiz();
     initSpeech();
@@ -1470,17 +1506,46 @@
     initRVF();
     initAdminToggle();
 
-    var wasAdmin = false;
-    try{ wasAdmin = sessionStorage.getItem(SESSION_FLAG) === '1'; }catch(e){}
-    if(wasAdmin){
-      var storedHash = await getStoredHash();
-      if(storedHash){
+    // Firestore content fetch happens in the background; swap in once ready.
+    loadContent().then(function(){
+      applyContentToDom();
+      renderTicker();
+      renderStories();
+    });
+    initPoll();
+
+    onAuthStateChanged(fbAuth, async function(user){
+      if(!user){
+        isAdmin = false;
+        currentUser = null;
+        document.body.classList.remove('admin-mode');
+        refreshEditableAttrs();
+        renderAdminBar();
+        return;
+      }
+      var allowed = await getAllowedAdminEmail();
+      var ok = false;
+      if(!allowed){
+        // No admin claimed yet: first person to successfully sign in
+        // (i.e. an account that already exists in Firebase Auth) claims it.
+        ok = await claimAdminEmailIfUnset(user.email);
+      } else {
+        ok = (allowed === user.email);
+      }
+      if(ok){
         isAdmin = true;
+        currentUser = user;
         document.body.classList.add('admin-mode');
         refreshEditableAttrs();
         renderAdminBar();
+        showToast('স্বাগতম, সম্পাদক।');
+      } else {
+        isAdmin = false;
+        currentUser = null;
+        try{ await signOut(fbAuth); }catch(e){}
+        showToast('এই অ্যাকাউন্টটি সম্পাদক হিসেবে অনুমোদিত নয়।');
       }
-    }
+    });
   }
 
   boot();
