@@ -238,31 +238,76 @@
   .toast{position:fixed; bottom:22px; left:50%; transform:translateX(-50%); background:var(--ink); color:var(--paper); padding:11px 20px; font-family:'Courier Prime',monospace; font-size:12px; border-radius:2px; opacity:0; pointer-events:none; transition:opacity 0.3s ease; z-index:1000; max-width:86vw; text-align:center;}
   .toast.show{opacity:1;}
 
-  /* ADMIN */
-  .admin-modal-backdrop{position:fixed; inset:0; background:rgba(20,17,12,0.55); z-index:2000; display:flex; align-items:center; justify-content:center; padding:20px;}
-  .admin-modal{background:var(--paper3); border:2.5px solid var(--ink); max-width:360px; width:100%; padding:26px 24px; position:relative;}
-  .admin-modal h3{font-family:'Baloo Da 2',sans-serif; font-size:20px; margin:0 0 6px;}
-  .admin-modal p.hint{font-family:'Tiro Bangla',serif; font-style:italic; font-size:13px; color:var(--ink-soft); margin:0 0 16px;}
-  .admin-modal input[type=password]{width:100%; font-family:'Courier Prime',monospace; font-size:14px; padding:10px 12px; border:1.5px solid var(--rule-strong); background:var(--paper); color:var(--ink); margin-bottom:12px;}
-  .admin-modal .row{display:flex; gap:10px; justify-content:flex-end;}
-  .admin-modal .err{font-family:'Courier Prime',monospace; font-size:11.5px; color:var(--red); min-height:16px; margin:-4px 0 10px;}
-  .admin-modal .close-x{position:absolute; top:10px; right:12px; background:none; border:none; font-size:18px; cursor:pointer; color:var(--ink-soft); font-family:'Courier Prime',monospace;}
+  /* ============ EDITOR MODE (admin) ============
+     A distinct "editor" visual language — gold/ink, slightly more
+     modern than the sepia paper — so admin chrome always reads as
+     UI, never as page content. */
+  :root{
+    --editor-gold:#B8862E;
+    --editor-gold-deep:#8C6420;
+    --editor-bg:#211C15;
+    --editor-bg2:#2C2519;
+  }
 
-  .admin-bar{position:sticky; top:37px; z-index:400; background:var(--red); color:var(--paper); font-family:'Courier Prime',monospace; font-size:11px; letter-spacing:0.04em; padding:8px 14px; display:flex; align-items:center; justify-content:center; gap:16px; flex-wrap:wrap;}
-  .admin-bar button{font-family:'Courier Prime',monospace; font-size:11px; letter-spacing:0.04em; background:var(--paper); color:var(--red); border:none; padding:5px 12px; cursor:pointer;}
-  .admin-bar button:hover{background:var(--ink); color:var(--paper);}
+  .admin-modal-backdrop{position:fixed; inset:0; background:rgba(20,17,12,0.62); backdrop-filter:blur(1.5px); z-index:2000; display:flex; align-items:center; justify-content:center; padding:20px;}
+  .admin-modal{background:var(--paper3); border:1px solid var(--rule-strong); border-radius:3px; max-width:380px; width:100%; padding:0; position:relative; box-shadow:0 18px 50px rgba(20,17,12,0.35); overflow:hidden;}
+  .admin-modal .modal-head{background:linear-gradient(135deg, var(--editor-bg) 0%, var(--editor-bg2) 100%); padding:20px 24px 16px; position:relative;}
+  .admin-modal .modal-head::after{content:""; position:absolute; left:0; right:0; bottom:-1px; height:3px; background:linear-gradient(90deg, var(--editor-gold-deep), var(--editor-gold), var(--editor-gold-deep));}
+  .admin-modal .modal-icon{width:34px; height:34px; border:1.5px solid var(--editor-gold); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:15px; color:var(--editor-gold); margin-bottom:10px;}
+  .admin-modal h3{font-family:'Baloo Da 2',sans-serif; font-size:20px; margin:0 0 4px; color:var(--paper3);}
+  .admin-modal p.hint{font-family:'Tiro Bangla',serif; font-style:italic; font-size:12.5px; color:var(--stain); margin:0; line-height:1.6;}
+  .admin-modal .modal-body{padding:20px 24px 24px;}
+  .admin-modal label.field-label{display:block; font-family:'Courier Prime',monospace; font-size:10px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:5px;}
+  .admin-modal input[type=password], .admin-modal input[type=email]{width:100%; font-family:'Courier Prime',monospace; font-size:14px; padding:11px 12px; border:1.5px solid var(--rule-strong); border-radius:2px; background:var(--paper); color:var(--ink); margin-bottom:14px; transition:border-color 0.15s ease;}
+  .admin-modal input[type=password]:focus, .admin-modal input[type=email]:focus{outline:none; border-color:var(--editor-gold-deep);}
+  .admin-modal .row{display:flex; gap:10px; justify-content:flex-end; margin-top:4px;}
+  .admin-modal .err{font-family:'Courier Prime',monospace; font-size:11.5px; color:var(--red); min-height:16px; margin:-6px 0 10px; line-height:1.5;}
+  .admin-modal .close-x{position:absolute; top:12px; right:14px; background:none; border:none; font-size:16px; cursor:pointer; color:var(--stain); font-family:'Courier Prime',monospace; opacity:0.8;}
+  .admin-modal .close-x:hover{opacity:1; color:var(--paper3);}
+  .btn-gold{ font-family:'Courier Prime',monospace; font-size:11px; letter-spacing:0.05em; background:var(--editor-gold-deep); color:var(--paper3); border:none; border-radius:2px; padding:10px 20px; cursor:pointer; text-transform:uppercase; transition:background 0.15s ease;}
+  .btn-gold:hover{ background:var(--editor-gold); }
+  .btn-gold:disabled{ opacity:0.5; cursor:default; }
+  .btn-ghost{ font-family:'Courier Prime',monospace; font-size:11px; letter-spacing:0.05em; background:transparent; color:var(--ink-soft); border:1.5px solid var(--rule); border-radius:2px; padding:8.5px 16px; cursor:pointer;}
+  .btn-ghost:hover{ border-color:var(--ink); color:var(--ink); }
 
-  [data-editable]{outline:1px dashed transparent; cursor:default; border-radius:2px;}
-  body.admin-mode [data-editable]{outline:1px dashed rgba(139,58,47,0.5); cursor:text;}
-  body.admin-mode [data-editable]:hover{outline:1px dashed var(--red); background:rgba(139,58,47,0.06);}
-  body.admin-mode [data-editable]:focus{outline:2px solid var(--red); background:rgba(139,58,47,0.09);}
-  .admin-add-row{display:none; gap:8px; margin-top:10px; flex-wrap:wrap;}
+  /* Sticky editor toolbar */
+  .admin-bar{position:sticky; top:37px; z-index:400; background:linear-gradient(135deg, var(--editor-bg) 0%, var(--editor-bg2) 100%); color:var(--paper3); font-family:'Courier Prime',monospace; font-size:11.5px; letter-spacing:0.03em; padding:0; box-shadow:0 3px 10px rgba(20,17,12,0.25); border-bottom:2px solid var(--editor-gold-deep);}
+  .admin-bar-inner{max-width:1140px; margin:0 auto; padding:9px 20px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+  .admin-bar .ab-badge{display:flex; align-items:center; gap:7px; font-family:'Baloo Da 2',sans-serif; font-weight:700; font-size:12.5px; color:var(--editor-gold); flex:0 0 auto;}
+  .admin-bar .ab-badge .dot{width:7px; height:7px; border-radius:50%; background:#7EA85C; box-shadow:0 0 0 3px rgba(126,168,92,0.25); flex:0 0 auto;}
+  .admin-bar .ab-who{color:var(--stain); font-size:10.5px; flex:1 1 auto; min-width:120px;}
+  .admin-bar .ab-actions{display:flex; gap:8px; flex:0 0 auto;}
+  .admin-bar button.ab-btn{font-family:'Courier Prime',monospace; font-size:10.5px; letter-spacing:0.04em; background:transparent; color:var(--paper3); border:1px solid rgba(237,227,206,0.35); border-radius:2px; padding:6px 12px; cursor:pointer; transition:all 0.15s ease;}
+  .admin-bar button.ab-btn:hover{background:rgba(237,227,206,0.1); border-color:var(--editor-gold);}
+  .admin-bar button.ab-btn.danger:hover{background:rgba(139,58,47,0.35); border-color:var(--red);}
+  .admin-save-pill{position:fixed; bottom:22px; right:22px; z-index:900; background:var(--editor-bg); color:var(--paper3); font-family:'Courier Prime',monospace; font-size:11px; padding:8px 16px; border-radius:20px; border:1px solid var(--editor-gold-deep); opacity:0; transform:translateY(8px); pointer-events:none; transition:opacity 0.25s ease, transform 0.25s ease; display:flex; align-items:center; gap:7px;}
+  .admin-save-pill.show{opacity:1; transform:translateY(0);}
+  .admin-save-pill .sp-dot{width:6px; height:6px; border-radius:50%; background:var(--editor-gold); flex:0 0 auto;}
+  .admin-save-pill.saving .sp-dot{background:#C9A876; animation:pulse-dot 0.9s ease-in-out infinite;}
+  .admin-save-pill.err .sp-dot{background:var(--red);}
+  @keyframes pulse-dot{ 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+  /* Editable-field affordances */
+  [data-editable]{outline:1px dashed transparent; cursor:default; border-radius:2px; position:relative; transition:background 0.12s ease, outline-color 0.12s ease;}
+  body.admin-mode [data-editable]{outline:1.5px dashed rgba(184,134,46,0.55); cursor:text; padding:1px 3px; margin:-1px -3px;}
+  body.admin-mode [data-editable]:hover{outline-color:var(--editor-gold-deep); background:rgba(184,134,46,0.08);}
+  body.admin-mode [data-editable]:focus{outline:2px solid var(--editor-gold-deep); background:rgba(184,134,46,0.12); box-shadow:0 0 0 4px rgba(184,134,46,0.12);}
+  body.admin-mode [data-editable]::before{
+    content:"✎"; position:absolute; top:-9px; right:-7px; width:16px; height:16px; border-radius:50%;
+    background:var(--editor-gold-deep); color:var(--paper3); font-size:8.5px; display:flex; align-items:center; justify-content:center;
+    opacity:0; transition:opacity 0.12s ease; pointer-events:none;
+  }
+  body.admin-mode [data-editable]:hover::before{opacity:1;}
+
+  /* Admin add / remove controls */
+  .admin-add-row{display:none; margin-top:14px; padding:14px 16px; background:rgba(184,134,46,0.06); border:1px dashed var(--editor-gold-deep); border-radius:3px; gap:8px; flex-wrap:wrap; align-items:center;}
   body.admin-mode .admin-add-row{display:flex;}
-  .admin-add-row input{font-family:'Courier Prime',monospace; font-size:12px; padding:6px 8px; border:1.5px solid var(--rule-strong); background:var(--paper); flex:1; min-width:160px;}
-  .admin-remove-btn{display:none; font-family:'Courier Prime',monospace; font-size:9.5px; background:var(--red); color:var(--paper); border:none; padding:2px 7px; cursor:pointer; margin-left:8px; vertical-align:middle;}
+  .admin-add-row::before{content:"+ নতুন যোগ করুন"; flex:0 0 100%; font-family:'Courier Prime',monospace; font-size:10px; letter-spacing:0.06em; text-transform:uppercase; color:var(--editor-gold-deep); margin-bottom:2px;}
+  .admin-add-row input{font-family:'Noto Serif Bengali',serif; font-size:13px; padding:8px 10px; border:1.5px solid var(--rule-strong); border-radius:2px; background:var(--paper); flex:1; min-width:160px;}
+  .admin-add-row input:focus{outline:none; border-color:var(--editor-gold-deep);}
+  .admin-remove-btn{display:none; font-family:'Courier Prime',monospace; font-size:9.5px; background:transparent; color:var(--red); border:1px solid var(--red); border-radius:2px; padding:2px 8px; cursor:pointer; margin-left:8px; vertical-align:middle; opacity:0.75;}
+  .admin-remove-btn:hover{opacity:1; background:var(--red); color:var(--paper);}
   body.admin-mode .admin-remove-btn{display:inline-block;}
-  .admin-save-note{font-family:'Courier Prime',monospace; font-size:10px; color:var(--ink-soft); text-align:center; margin-top:6px; display:none;}
-  body.admin-mode .admin-save-note{display:block;}
 
   /* FOOTER */
   footer{text-align:center; padding:30px 0 10px; border-top:4px double var(--ink); margin-top:20px; font-family:'Courier Prime',monospace; font-size:11px; color:var(--ink-soft); letter-spacing:0.05em;}
@@ -281,6 +326,7 @@
 <body>
 <div class="grain"></div>
 <div class="toast" id="toast"></div>
+<div class="admin-save-pill" id="savePill"><span class="sp-dot"></span><span id="savePillText">সংরক্ষিত</span></div>
 <div class="coffee-ring" style="top:340px; right:4%;"></div>
 <div class="coffee-ring" style="width:80px; height:80px; bottom:700px; left:2%;"></div>
 <div class="foxing" style="width:90px;height:90px; top:900px; left:6%;"></div>
@@ -467,6 +513,10 @@
         <p>আপনারা বেড়াতে আসার আগে অন্তত গবেষণা করে আসবেন। সব কিছুর দাম বেশি জেনেও কেন আসেন, এই প্রশ্নের জবাব আমার কাছে নেই, তবে মন্তব্যে ঝগড়া করার সময় ঠিকই আছে।</p>
       </div>
       <div class="quote-card">
+        <div class="who">— এক "খেলা দেখতে দেশে ফেরা" প্রবাসী, উপসাগরীয় অঞ্চল</div>
+        <p>সেপ্টেম্বরের সিরিজটা মিস করা যাবে না বলে ছুটি নিয়ে দেশে আসছি — টিকেট এখনো পাইনি, তবে বিমানের টিকেট আগে কনফার্ম হয়ে গেছে, এটাই নাকি এখানকার নিয়ম।</p>
+      </div>
+      <div class="quote-card">
         <div class="who">— সম্পাদকীয় সংযোজন</div>
         <p>আমরা এই প্রবাসী ভাই-বোনদের প্রতি কৃতজ্ঞ। তারা না থাকলে আমরা কখনো জানতেই পারতাম না যে বিদেশের রাস্তাও পিচ দিয়ে বাঁধানো, আর সেটা যে কত বড় একটা অর্জন — তা বোঝাতে তাদের বিকল্প নেই।</p>
       </div>
@@ -633,6 +683,30 @@
     toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2400);
   }
 
+  var savePillEl = document.getElementById('savePill');
+  var savePillTextEl = document.getElementById('savePillText');
+  var savePillTimer = null;
+  function showSavePill(state){
+    // state: 'saving' | 'ok' | 'err'
+    if(!savePillEl) return;
+    savePillEl.classList.remove('saving', 'err');
+    if(state === 'saving'){
+      savePillEl.classList.add('saving', 'show');
+      savePillTextEl.textContent = 'সংরক্ষণ হচ্ছে...';
+      if(savePillTimer) clearTimeout(savePillTimer);
+      return;
+    }
+    if(state === 'err'){
+      savePillEl.classList.add('err', 'show');
+      savePillTextEl.textContent = 'সংরক্ষণ ব্যর্থ হয়েছে';
+    } else {
+      savePillEl.classList.add('show');
+      savePillTextEl.textContent = 'সংরক্ষিত হয়েছে';
+    }
+    if(savePillTimer) clearTimeout(savePillTimer);
+    savePillTimer = setTimeout(function(){ savePillEl.classList.remove('show'); }, 1800);
+  }
+
   /* ================= ADMIN / STORAGE LAYER =================
      Backed by real Firebase Auth (single admin account) + Firestore.
      Content lives in one document (site/content) read with a single
@@ -658,11 +732,16 @@
   }
 
   async function saveContent(){
+    showSavePill('saving');
     try{
       var ref = doc(fbDb, CONTENT_DOC[0], CONTENT_DOC[1]);
       await setDoc(ref, content, { merge: true });
+      showSavePill('ok');
       return true;
-    }catch(e){ return false; }
+    }catch(e){
+      showSavePill('err');
+      return false;
+    }
   }
 
   /* ---------- default editable text/lists ---------- */
@@ -673,7 +752,10 @@
     {k:"টকশো বিশ্লেষণ", h:"একই ব্যক্তি এক বছরে পাঁচটি ভিন্ন দল সম্পর্কে 'আমি প্রথম থেকেই বলেছিলাম' বলার রেকর্ড গড়লেন", p:"রেকর্ডটি যাচাই করা সম্ভব হয়নি, কারণ প্রতিবারই তিনি ঠিক কী বলেছিলেন তা কেউ মনে করতে পারছেন না — তিনি নিজেও না।"},
     {k:"প্রযুক্তি", h:"স্থানীয় ফ্রি ওয়াইফাই 'শুধু পাসওয়ার্ড আছে, ইন্টারনেট নাই' মডেলে উন্নীত", p:"দোকানিরা দাবি করছেন এটি একটি দার্শনিক পরীক্ষা — সংযোগের অস্তিত্ব না থাকা সত্ত্বেও সংযোগের অনুভূতি বজায় রাখা যায় কিনা, তা যাচাই করাই লক্ষ্য।"},
     {k:"সামাজিক", h:"একটি 'কমিটি গঠন করা উচিত' মন্তব্যের প্রতিক্রিয়ায় একটি কমিটি গঠন করা হয়েছে", p:"কমিটির প্রথম সিদ্ধান্ত: কমিটি গঠনের প্রক্রিয়া পর্যালোচনার জন্য আরেকটি উপ-কমিটি প্রয়োজন। বৈঠক মুলতবি।"},
-    {k:"প্রত্যাবর্তন-গুঞ্জন", h:"ডিসেম্বরে কার দেশে ফেরার কথা, এই নিয়ে চায়ের দোকানে যত আলোচনা, তত আলোচনা সংসদেও হয়নি", p:"বিশ্লেষকরা বলছেন এটি অতিরঞ্জিত, চা-দোকানিরা বলছেন হিসাব রাখা কঠিন, কারণ প্রতিদিনই নতুন একটা তত্ত্ব আসে।"}
+    {k:"প্রত্যাবর্তন-সংবাদ", h:"কাহারও দেশে ফেরার ঘোষণার পর টকশোতে টানা তৃতীয় দিনের মতো একই প্রশ্ন ভিন্নভাবে জিজ্ঞাসা করা হলো", p:"সঞ্চালক দাবি করেন প্রতিবার নতুন কোণ থেকে প্রশ্ন করা হচ্ছে; দর্শকরা দাবি করেন প্রশ্নটা সেই একই, শুধু ক্যামেরার অ্যাঙ্গেল বদলেছে।"},
+    {k:"আবহাওয়া", h:"আবহাওয়া অধিদপ্তরের 'স্বাভাবিকের চেয়ে বেশি গরম' পূর্বাভাসকে নাগরিকরা 'অপ্রয়োজনীয় বিস্তারিত তথ্য' বলে অভিহিত করেছেন", p:"স্থানীয়দের ভাষ্য, গত পাঁচ বছর ধরে প্রতিটি আগস্টই আগেরটার চেয়ে গরম, ফলে পূর্বাভাসের বদলে এখন থেকে সরাসরি স্বীকারোক্তি দিলেই চলবে।"},
+    {k:"ক্রিকেট", h:"সেপ্টেম্বরে ভারতের প্রথম দ্বিপাক্ষিক টি-টোয়েন্টি সিরিজ ঘিরে উন্মাদনা তুঙ্গে, টিকেট প্রশ্নে নীরবতা তার চেয়েও তুঙ্গে", p:"ক্রীড়াপ্রেমীরা বলছেন খেলা নিয়ে তারা আশাবাদী; টিকেট নিয়ে তারা শুধু অভিজ্ঞ।"},
+    {k:"জলবায়ু-দুর্ভোগ", h:"স্বল্পমেয়াদী বন্যার পূর্বাভাসের পর নগরবাসী বুঝলেন তাদের এলাকার জন্য 'স্বল্পমেয়াদী' শব্দটার সংজ্ঞা প্রতি বছর পাল্টায়", p:"গতবার 'স্বল্পমেয়াদী' মানে ছিল তিন দিন, তার আগের বার ছয় দিন — এই প্রবণতা চলতে থাকলে শব্দটা নিজেই একদিন অবসরে যাবে।"}
   ];
   var DEFAULT_TICKER = [
     "নির্বাচনের ছয় মাস পরেও 'সংস্কার এখনো বাস্তবায়নাধীন' শব্দবন্ধটি অক্ষত অবস্থায় পাওয়া গেছে।",
@@ -681,11 +763,14 @@
     "টকশোতে চারজন বিশেষজ্ঞ একমত হইলেন যে তাহারা একমত নন।",
     "জাতীয় সংসদ ভবনের সামনের রাস্তায় খানাখন্দ মেরামত, ভেতরেরগুলো নিয়ে কেহ কথা বলেন নাই।",
     "নতুন সংসদের একজন সদস্য 'জনগণের পাশে আছি' বলিয়া সভা শেষে জনগণের বিপরীত দিকে গমন করিলেন।",
-    "ডিসেম্বরে কাহারও দেশে ফেরার সম্ভাব্য তারিখ নিয়ে চা-দোকানে তিনটি ভিন্ন জরিপ পরিচালিত হইয়াছে।",
+    "ডিসেম্বরে কাহারও দেশে ফেরার ঘোষণার পর দেশজুড়ে টকশো সঞ্চালকদের ক্যালেন্ডারে লাল দাগ পড়িয়াছে।",
+    "আগস্ট মাসে গরম বাড়িবে বলিয়া পূর্বাভাস আসিয়াছে, নাগরিকগণ ইহাকে 'সংবাদ' বলিতে অস্বীকার করিয়াছেন।",
+    "সেপ্টেম্বরে ভারতের ক্রিকেট দল আসিতেছে শুনিয়া টিকেট কালোবাজারিরা আগেভাগেই অনুশীলন শুরু করিয়াছেন।",
     "লোডশেডিং সময়সূচি প্রকাশিত হইয়াছে, মানিয়া চলিবে কিনা তাহা লোডশেডিং নিজেও জানে না।",
     "একটি কমিটি গঠনের দাবিতে আরেকটি কমিটি গঠিত হইয়াছে।",
     "চা-দোকানে আজ বিনামূল্যে রাজনৈতিক পরামর্শ দেওয়া হইতেছে, শর্ত প্রযোজ্য।",
-    "যানজটে আটকা পড়া এক ব্যক্তি সাময়িক দার্শনিক হইয়া উঠিলেন, গাড়ি ছাড়িবামাত্র পুনরায় স্বাভাবিক হন।"
+    "যানজটে আটকা পড়া এক ব্যক্তি সাময়িক দার্শনিক হইয়া উঠিলেন, গাড়ি ছাড়িবামাত্র পুনরায় স্বাভাবিক হন।",
+    "নদীর পানি বাড়িতেছে শুনিয়া নিম্নাঞ্চলের বাসিন্দারা বলিলেন, এইটা পূর্বাভাস নয়, স্মৃতিচারণ।"
   ];
 
   /* ---------- collect editable DOM elements ---------- */
@@ -717,8 +802,7 @@
         if(!key) return;
         if(!content.text) content.text = {};
         content.text[key] = el.innerHTML;
-        var ok = await saveContent();
-        showToast(ok ? 'সংরক্ষণ করা হয়েছে।' : 'সংরক্ষণ ব্যর্থ হয়েছে, আবার চেষ্টা করুন।');
+        await saveContent();
       });
     });
   }
@@ -1116,7 +1200,7 @@
     var btn = document.getElementById('excuseGenBtn');
     if(!box || !btn) return;
 
-    var SUBJECT = ["লোডশেডিং", "যানজট", "ফাইলটি", "প্রকল্পের অগ্রগতি", "রাস্তার খানাখন্দ", "বাজেট বরাদ্দ", "নিয়োগ প্রক্রিয়া"];
+    var SUBJECT = ["লোডশেডিং", "যানজট", "ফাইলটি", "প্রকল্পের অগ্রগতি", "রাস্তার খানাখন্দ", "বাজেট বরাদ্দ", "নিয়োগ প্রক্রিয়া", "টিকেট বিক্রির প্রক্রিয়া", "বন্যা পূর্বাভাস ব্যবস্থাপনা", "সংস্কার সুপারিশ বাস্তবায়ন"];
     var CAUSE = ["কারিগরি ত্রুটির কারণে", "আবহাওয়ার অনভিপ্রেত আচরণের ফলে", "পূর্ববর্তী প্রশাসনের রেখে যাওয়া জটিলতার দরুন", "আন্তঃমন্ত্রণালয় সমন্বয়ের অভাবে", "সংশ্লিষ্ট ফাইলটি সঠিক টেবিলে না পৌঁছানোর কারণে", "একটি প্রযুক্তিগত পর্যালোচনার প্রয়োজনীয়তার কারণে"];
     var ACTION = ["সংশ্লিষ্ট কর্তৃপক্ষকে অবহিত করা হয়েছে", "একটি তদন্ত কমিটি গঠনের সুপারিশ করা হয়েছে", "বিষয়টি সংশ্লিষ্ট দপ্তরে পাঠানো হয়েছে", "শীঘ্রই একটি প্রেস ব্রিফিং আয়োজনের কথা ভাবা হচ্ছে", "একটি পর্যালোচনা সভা আহ্বান করা হয়েছে"];
     var TIMELINE = ["আগামী সপ্তাহের মধ্যে সমাধান হবে বলে আশা করা যাচ্ছে", "যথাসময়ে বিস্তারিত জানানো হবে", "প্রক্রিয়াটি চূড়ান্ত পর্যায়ে রয়েছে", "শীঘ্রই দৃশ্যমান অগ্রগতি লক্ষ্য করা যাবে", "সংশ্লিষ্ট সবাইকে ধৈর্য ধরার অনুরোধ জানানো হচ্ছে"];
@@ -1145,7 +1229,9 @@
       {word:"যানজট", hint:"রাস্তায় নামলেই বিনামূল্যে ধ্যানের সুযোগ।"},
       {word:"কমিটি", hint:"যেকোনো সমস্যার প্রথম ও শেষ সমাধান, অন্তত কাগজে-কলমে।"},
       {word:"গণভোট", hint:"একটি প্রশ্ন, লাখো ভিন্ন ব্যাখ্যা।"},
-      {word:"সংস্কার", hint:"যে শব্দটি প্রতিটি ভাষণে থাকে, প্রতিটি ফাইলে আটকে থাকে।"}
+      {word:"সংস্কার", hint:"যে শব্দটি প্রতিটি ভাষণে থাকে, প্রতিটি ফাইলে আটকে থাকে।"},
+      {word:"টিকেট", hint:"বড় খেলার আগে সবচেয়ে দুষ্প্রাপ্য জিনিস, কালোবাজারে সবচেয়ে সহজলভ্য।"},
+      {word:"তাপপ্রবাহ", hint:"পূর্বাভাসে থাকে, ফ্যানের নিচেও পালানো যায় না।"}
     ];
     var wIdx = 0;
     var clusters = [];
@@ -1337,41 +1423,22 @@
      Authentication > Users before first login; this page does not
      self-register new accounts.
   ------------------------------------------------------------ */
-  var ADMIN_CONFIG_DOC = ['admin', 'config'];
-
-  async function getAllowedAdminEmail(){
-    try{
-      var ref = doc(fbDb, ADMIN_CONFIG_DOC[0], ADMIN_CONFIG_DOC[1]);
-      var snap = await getDoc(ref);
-      if(snap.exists()){
-        var data = snap.data();
-        return data && data.email ? data.email : null;
-      }
-    }catch(e){}
-    return null;
-  }
-
-  async function claimAdminEmailIfUnset(email){
-    try{
-      var ref = doc(fbDb, ADMIN_CONFIG_DOC[0], ADMIN_CONFIG_DOC[1]);
-      var snap = await getDoc(ref);
-      if(!snap.exists() || !snap.data() || !snap.data().email){
-        await setDoc(ref, { email: email }, { merge: true });
-        return true;
-      }
-      return (snap.data().email === email);
-    }catch(e){ return false; }
-  }
+  // Only this email is treated as the editor/admin, no matter who
+  // else might obtain valid Firebase Auth credentials.
+  var ALLOWED_ADMIN_EMAIL = 'ahnaftahsin99@gmail.com';
 
   function renderAdminBar(){
     var slot = document.getElementById('adminBarSlot');
     if(!slot) return;
     if(!isAdmin){ slot.innerHTML = ''; return; }
-    slot.innerHTML = '<div class="admin-bar">' +
-      '<span>✎ সম্পাদক মোড সক্রিয় (' + escapeHtml(currentUser ? currentUser.email : '') + ') — লেখাগুলোতে ক্লিক করে সরাসরি সম্পাদনা করুন</span>' +
-      '<button type="button" id="adminChangePwBtn">পাসওয়ার্ড পরিবর্তন</button>' +
-      '<button type="button" id="adminLogoutBtn">লগ-আউট</button>' +
-      '</div>';
+    slot.innerHTML = '<div class="admin-bar"><div class="admin-bar-inner">' +
+      '<span class="ab-badge"><span class="dot"></span>সম্পাদক মোড সক্রিয়</span>' +
+      '<span class="ab-who">' + escapeHtml(currentUser ? currentUser.email : '') + ' হিসেবে প্রবেশিত — লেখার উপর ক্লিক করে সরাসরি সম্পাদনা করুন</span>' +
+      '<span class="ab-actions">' +
+        '<button type="button" class="ab-btn" id="adminChangePwBtn">পাসওয়ার্ড পরিবর্তন</button>' +
+        '<button type="button" class="ab-btn danger" id="adminLogoutBtn">লগ-আউট</button>' +
+      '</span>' +
+      '</div></div>';
     var logoutBtn = document.getElementById('adminLogoutBtn');
     if(logoutBtn){
       logoutBtn.addEventListener('click', async function(){
@@ -1390,15 +1457,22 @@
     backdrop.className = 'admin-modal-backdrop';
     backdrop.innerHTML =
       '<div class="admin-modal">' +
-        '<button type="button" class="close-x" aria-label="বন্ধ করুন">✕</button>' +
-        '<h3>সম্পাদক প্রবেশ</h3>' +
-        '<p class="hint">Firebase-এ তৈরি করা অ্যাডমিন ইমেইল ও পাসওয়ার্ড দিন।</p>' +
-        '<input type="email" id="adminEmailInput" placeholder="ইমেইল" autocomplete="username" style="width:100%;font-family:\'Courier Prime\',monospace;font-size:14px;padding:10px 12px;border:1.5px solid var(--rule-strong);background:var(--paper);color:var(--ink);margin-bottom:12px;">' +
-        '<input type="password" id="adminPwInput" placeholder="পাসওয়ার্ড" autocomplete="current-password">' +
-        '<div class="err" id="adminErr"></div>' +
-        '<div class="row">' +
-          '<button type="button" class="btn-outline" id="adminCancelBtn">বাতিল</button>' +
-          '<button type="button" class="btn-dark" id="adminSubmitBtn">প্রবেশ করুন</button>' +
+        '<div class="modal-head">' +
+          '<button type="button" class="close-x" aria-label="বন্ধ করুন">✕</button>' +
+          '<div class="modal-icon">✎</div>' +
+          '<h3>সম্পাদক প্রবেশ</h3>' +
+          '<p class="hint">Firebase-এ তৈরি করা অ্যাডমিন ইমেইল ও পাসওয়ার্ড দিন</p>' +
+        '</div>' +
+        '<div class="modal-body">' +
+          '<label class="field-label" for="adminEmailInput">ইমেইল</label>' +
+          '<input type="email" id="adminEmailInput" placeholder="you@example.com" autocomplete="username">' +
+          '<label class="field-label" for="adminPwInput">পাসওয়ার্ড</label>' +
+          '<input type="password" id="adminPwInput" placeholder="••••••••" autocomplete="current-password">' +
+          '<div class="err" id="adminErr"></div>' +
+          '<div class="row">' +
+            '<button type="button" class="btn-ghost" id="adminCancelBtn">বাতিল</button>' +
+            '<button type="button" class="btn-gold" id="adminSubmitBtn">প্রবেশ করুন</button>' +
+          '</div>' +
         '</div>' +
       '</div>';
     document.body.appendChild(backdrop);
@@ -1418,11 +1492,13 @@
       if(!email || !pw){ errEl.textContent = 'ইমেইল ও পাসওয়ার্ড দুটোই দিন।'; return; }
       var submitBtn = document.getElementById('adminSubmitBtn');
       submitBtn.disabled = true;
+      submitBtn.textContent = 'যাচাই হচ্ছে...';
       try{
         await signInWithEmailAndPassword(fbAuth, email, pw);
         close(); // onAuthStateChanged will finish the rest
       }catch(e){
         submitBtn.disabled = false;
+        submitBtn.textContent = 'প্রবেশ করুন';
         if(e && e.code === 'auth/invalid-credential'){
           errEl.textContent = 'ইমেইল বা পাসওয়ার্ড ভুল।';
         } else if(e && e.code === 'auth/too-many-requests'){
@@ -1441,14 +1517,20 @@
     backdrop.className = 'admin-modal-backdrop';
     backdrop.innerHTML =
       '<div class="admin-modal">' +
-        '<button type="button" class="close-x" aria-label="বন্ধ করুন">✕</button>' +
-        '<h3>পাসওয়ার্ড পরিবর্তন</h3>' +
-        '<p class="hint">নতুন পাসওয়ার্ড দিন। এটি সরাসরি আপনার Firebase অ্যাকাউন্টে পরিবর্তিত হবে।</p>' +
-        '<input type="password" id="newPwInput" placeholder="নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" autocomplete="new-password">' +
-        '<div class="err" id="pwErr"></div>' +
-        '<div class="row">' +
-          '<button type="button" class="btn-outline" id="pwCancelBtn">বাতিল</button>' +
-          '<button type="button" class="btn-dark" id="pwSubmitBtn">সংরক্ষণ করুন</button>' +
+        '<div class="modal-head">' +
+          '<button type="button" class="close-x" aria-label="বন্ধ করুন">✕</button>' +
+          '<div class="modal-icon">🔑</div>' +
+          '<h3>পাসওয়ার্ড পরিবর্তন</h3>' +
+          '<p class="hint">সরাসরি আপনার Firebase অ্যাকাউন্টে পরিবর্তিত হবে</p>' +
+        '</div>' +
+        '<div class="modal-body">' +
+          '<label class="field-label" for="newPwInput">নতুন পাসওয়ার্ড</label>' +
+          '<input type="password" id="newPwInput" placeholder="কমপক্ষে ৬ অক্ষর" autocomplete="new-password">' +
+          '<div class="err" id="pwErr"></div>' +
+          '<div class="row">' +
+            '<button type="button" class="btn-ghost" id="pwCancelBtn">বাতিল</button>' +
+            '<button type="button" class="btn-gold" id="pwSubmitBtn">সংরক্ষণ করুন</button>' +
+          '</div>' +
         '</div>' +
       '</div>';
     document.body.appendChild(backdrop);
@@ -1480,12 +1562,13 @@
     var btn = document.getElementById('adminToggleBtn');
     if(!btn) return;
     btn.addEventListener('click', function(){
-      if(isAdmin){
-        window.scrollTo({top:0, behavior:'smooth'});
-      } else {
-        openLoginModal();
-      }
+      if(!isAdmin) openLoginModal();
     });
+  }
+  function refreshAdminToggleBtn(){
+    var btn = document.getElementById('adminToggleBtn');
+    if(!btn) return;
+    btn.style.display = isAdmin ? 'none' : '';
   }
 
   /* ================= INIT ALL ================= */
@@ -1521,23 +1604,17 @@
         document.body.classList.remove('admin-mode');
         refreshEditableAttrs();
         renderAdminBar();
+        refreshAdminToggleBtn();
         return;
       }
-      var allowed = await getAllowedAdminEmail();
-      var ok = false;
-      if(!allowed){
-        // No admin claimed yet: first person to successfully sign in
-        // (i.e. an account that already exists in Firebase Auth) claims it.
-        ok = await claimAdminEmailIfUnset(user.email);
-      } else {
-        ok = (allowed === user.email);
-      }
+      var ok = (user.email === ALLOWED_ADMIN_EMAIL);
       if(ok){
         isAdmin = true;
         currentUser = user;
         document.body.classList.add('admin-mode');
         refreshEditableAttrs();
         renderAdminBar();
+        refreshAdminToggleBtn();
         showToast('স্বাগতম, সম্পাদক।');
       } else {
         isAdmin = false;
